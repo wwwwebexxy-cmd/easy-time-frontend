@@ -1,6 +1,6 @@
 /* Shared dashboard design layer: calm surfaces, strong hierarchy, and keyboard-first controls. */
 :root {
-    --admin-focus: rgba(47, 141, 69, .28);
+    --admin-focus: rgba(166, 79, 28, .28);
     --admin-radius-sm: 8px;
     --admin-radius-md: 14px;
     --admin-radius-lg: 18px;
@@ -50,7 +50,7 @@
 }
 
 .admin-brand-mark {
-    box-shadow: 0 7px 15px rgba(47, 141, 69, .18);
+    box-shadow: 0 7px 15px rgba(166, 79, 28, .18);
 }
 
 .admin-nav-item,
@@ -124,7 +124,7 @@
 }
 
 .admin-button.primary {
-    box-shadow: 0 7px 14px rgba(47, 141, 69, .17);
+    box-shadow: 0 7px 14px rgba(166, 79, 28, .17);
 }
 
 .admin-button.primary:hover,
@@ -148,7 +148,7 @@
 
 .admin-stat-card {
     min-height: 106px;
-    border-color: #dfe8e4;
+    border-color: #E8D8C8;
 }
 
 .admin-stat-card strong {
@@ -170,7 +170,7 @@
 .admin-filters {
     gap: 12px;
     padding: 14px 18px;
-    background: linear-gradient(180deg, #fbfdfc 0%, #f7faf8 100%);
+    background: linear-gradient(180deg, #FCF7F0 0%, #f7faf8 100%);
     flex-wrap: wrap;
 }
 
@@ -196,7 +196,7 @@
 .admin-date {
     min-height: 42px;
     border-radius: var(--admin-radius-sm);
-    border-color: #dce6e1;
+    border-color: #E4D6C9;
     box-shadow: inset 0 1px 1px rgba(33, 60, 63, .025);
 }
 
@@ -231,7 +231,7 @@
 
 .admin-table tbody tr:hover,
 .admin-table tbody tr:focus-visible {
-    background: #EAF4ED;
+    background: #F3E7D8;
 }
 
 .admin-table tbody tr[tabindex="0"] {
@@ -319,13 +319,13 @@
     max-width: 180px;
     max-height: 110px;
     object-fit: cover;
-    border: 1px solid #dfe8e4;
+    border: 1px solid #E8D8C8;
     border-radius: 9px;
 }
 
 .product-editor-section {
     overflow: hidden;
-    border: 1px solid #dfe8e4;
+    border: 1px solid #E8D8C8;
     border-radius: var(--admin-radius-md);
     background: #fff;
     box-shadow: 0 8px 22px rgba(35, 58, 62, .045);
@@ -334,7 +334,7 @@
 .product-section-heading {
     min-height: 58px;
     padding: 0 20px;
-    background: #fbfdfc;
+    background: #FCF7F0;
     border-bottom: 1px solid #edf2ef;
     color: var(--admin-ink);
 }
@@ -353,7 +353,7 @@
 .editor-unit-row input,
 .editor-unit-row select {
     min-height: 42px;
-    border-color: #dce6e1;
+    border-color: #E4D6C9;
     border-radius: var(--admin-radius-sm);
     transition: border-color .18s ease, box-shadow .18s ease;
 }
@@ -369,7 +369,7 @@
 }
 
 .variant-card {
-    border-color: #dfe8e4;
+    border-color: #E8D8C8;
     border-radius: var(--admin-radius-md);
     box-shadow: 0 6px 16px rgba(35, 58, 62, .035);
 }
@@ -380,9 +380,9 @@
 }
 
 .price-type-field {
-    border-color: #dfe8e4;
+    border-color: #E8D8C8;
     border-radius: var(--admin-radius-sm);
-    background: #fbfdfc;
+    background: #FCF7F0;
 }
 
 .price-type-field input[type="radio"] {
@@ -396,7 +396,7 @@
 }
 
 .variant-image-item {
-    border: 1px solid #dfe8e4;
+    border: 1px solid #E8D8C8;
     border-radius: 10px;
     background: #f7faf8;
     box-shadow: 0 4px 12px rgba(35, 58, 62, .06);
@@ -416,7 +416,7 @@
 }
 
 .hero-editor-card {
-    border-color: #dfe8e4;
+    border-color: #E8D8C8;
     box-shadow: 0 10px 26px rgba(35, 58, 62, .055);
 }
 
@@ -443,7 +443,7 @@
 
 .hero-save-button {
     background: var(--admin-brand);
-    box-shadow: 0 7px 14px rgba(47, 141, 69, .17);
+    box-shadow: 0 7px 14px rgba(166, 79, 28, .17);
 }
 
 .hero-save-button:hover {
@@ -452,7 +452,7 @@
 
 .hero-secondary-button {
     background: #fff;
-    border: 1px solid #dfe8e4 !important;
+    border: 1px solid #E8D8C8 !important;
     color: var(--admin-ink);
 }
 
@@ -662,7 +662,7 @@
 .admin-form-field input[readonly],.admin-form-field textarea[readonly],.admin-form-field input:disabled,.admin-form-field select:disabled{background:#f6f8f7;color:#607178;cursor:not-allowed}
 .resource-view-panel,.resource-editor-panel{padding:22px}
 .resource-view-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-.resource-view-field{min-width:0;border:1px solid var(--admin-line);border-radius:10px;padding:14px;background:#fbfcfb}
+.resource-view-field{min-width:0;border:1px solid var(--admin-line);border-radius:10px;padding:14px;background:#FCF8F2}
 .resource-view-field small{display:block;margin-bottom:7px;color:var(--admin-muted);font-size:10px;font-weight:800;letter-spacing:.5px;text-transform:uppercase}
 .resource-view-field>div{min-height:20px;color:var(--admin-ink);font-size:13px;line-height:1.5;overflow-wrap:anywhere}
 .resource-view-field .table-image-thumb{width:92px;height:68px;object-fit:cover;border-radius:7px;border:1px solid var(--admin-line)}
@@ -679,11 +679,11 @@
 .admin-app {
     --admin-button-height: 42px;
     --admin-button-radius: 10px;
-    --admin-button-brand: #2F8D45;
+    --admin-button-brand: #A64F1C;
     --admin-button-brand-hover: #d97805;
-    --admin-button-ink: #293d45;
+    --admin-button-ink: #543A2B;
     --admin-button-muted: #61767c;
-    --admin-button-line: #dce6e1;
+    --admin-button-line: #E4D6C9;
     --admin-button-danger: #bd3d4d;
 }
 
@@ -735,9 +735,9 @@
 
 .admin-app .admin-button.secondary:hover,
 .admin-app .hero-secondary-button:hover {
-    background: #EAF4ED;
+    background: #F3E7D8;
     border-color: #f0c27b !important;
-    color: #a85f08;
+    color: #955020;
     box-shadow: 0 5px 12px rgba(40, 62, 66, .08);
     transform: translateY(-1px);
 }
@@ -806,9 +806,9 @@
 .admin-app .icon-button:hover,
 .admin-app .admin-menu:hover,
 .admin-app .admin-close:hover {
-    background: #EAF4ED;
+    background: #F3E7D8;
     border-color: #f0c27b;
-    color: #a85f08;
+    color: #955020;
     box-shadow: 0 4px 10px rgba(40, 62, 66, .08);
     transform: translateY(-1px);
 }
@@ -884,9 +884,9 @@
 
 .admin-app .admin-back-link:hover,
 .admin-app .hero-back-link:hover {
-    background: #EAF4ED;
+    background: #F3E7D8;
     border-color: #f0c27b;
-    color: #a85f08;
+    color: #955020;
     text-decoration: none;
     box-shadow: 0 4px 10px rgba(40, 62, 66, .07);
     transform: translateY(-1px);
@@ -905,7 +905,7 @@
     align-items: center;
     gap: 6px;
     padding: 7px 10px;
-    border: 1px solid #cbdcd5;
+    border: 1px solid #D8C5B3;
     border-radius: 9px;
     background: #f7fbf9;
     color: #3d6268;
@@ -916,9 +916,9 @@
 }
 
 .admin-app .table-copy-button:hover {
-    background: #EAF4ED;
+    background: #F3E7D8;
     border-color: #f0c27b;
-    color: #a85f08;
+    color: #955020;
     transform: translateY(-1px);
 }
 
@@ -928,7 +928,7 @@
     display: inline-grid;
     place-items: center;
     padding: 0;
-    border: 1px solid #cbdcd5;
+    border: 1px solid #D8C5B3;
     border-radius: 9px;
     background: #f7fbf9;
     color: var(--admin-button-brand-hover);
@@ -938,15 +938,15 @@
 }
 
 .admin-app .coupon-add-product:hover {
-    background: #EAF4ED;
+    background: #F3E7D8;
     border-color: #f0c27b;
-    color: #a85f08;
+    color: #955020;
     transform: translateY(-1px);
 }
 
 .admin-app .coupon-selected-products button {
     min-height: 32px;
-    border: 1px solid #cbdcd5;
+    border: 1px solid #D8C5B3;
     border-radius: 999px;
     background: #f3f8f6;
     color: #365b61;

@@ -1,5 +1,5 @@
 .token-blacklist-page .admin-table { min-width: 980px; }
-.token-blacklist-scroll-hint { display: none; margin: 0; padding: 9px 14px; border-bottom: 1px solid var(--admin-line); background: #EAF4ED; color: #76634a; font-size: 12px; line-height: 1.4; }
+.token-blacklist-scroll-hint { display: none; margin: 0; padding: 9px 14px; border-bottom: 1px solid var(--admin-line); background: #F3E7D8; color: #76634a; font-size: 12px; line-height: 1.4; }
 .token-blacklist-action { min-width: max-content; min-height: 36px; padding: 7px 10px; font-size: 12px; white-space: nowrap; }
 
 @media (max-width: 700px) {
@@ -15,6 +15,6 @@
   .token-blacklist-page .admin-table td { padding: 12px 10px; font-size: 11px; }
   .token-blacklist-page .admin-table th:first-child,
   .token-blacklist-page .admin-table td:first-child { position: sticky; left: 0; z-index: 2; background: #fff; box-shadow: 5px 0 10px rgba(38, 64, 72, .06); }
-  .token-blacklist-page .admin-table th:first-child { z-index: 3; background: #fbfcfb; }
+  .token-blacklist-page .admin-table th:first-child { z-index: 3; background: #FCF8F2; }
   .token-blacklist-page .token-blacklist-action { min-height: 40px; }
 }

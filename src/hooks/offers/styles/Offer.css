@@ -3,7 +3,7 @@
   width: 100%;
   padding: 20px;
   box-sizing: border-box;
-  background-color: #F8F9F3; 
+  background-color: #FCF7F0;
 }
 
 /* The banner shell */
@@ -94,8 +94,8 @@
 /* The elegant CTA button */
 .offer-btn {
   margin-top: 12px;
-  background-color: #F8F9F3;
-  color: #2F8D45;
+  background-color: #FCF7F0;
+  color: #A64F1C;
   border: none;
   padding: 12px 32px;
   font-size: 12px;
@@ -108,7 +108,7 @@
 }
 
 .offer-btn:hover {
-  background-color: #F8F9F3;
+  background-color: #FCF7F0;
   transform: translateY(-1px);
   box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
 }
@@ -121,7 +121,7 @@
   align-items: center;
   justify-content: center;
   font-family: sans-serif;
-  color: #2F8D45;
+  color: #A64F1C;
 }
 
 /* Responsiveness adjustments for smaller devices */

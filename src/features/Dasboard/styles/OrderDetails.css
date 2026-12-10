@@ -7,7 +7,7 @@
 body{
     background:#fdf8fa;
     font-family:"Poppins",sans-serif;
-    color:#4B636D;
+    color:#3B2115;
 }
 
 .admin-order-page{
@@ -23,7 +23,7 @@ body{
     align-items:center;
     font-size:24px;
     font-weight:600;
-    color:#8B1E3F;
+    color:#7B3515;
 }
 
 .admin-order-header{
@@ -32,7 +32,7 @@ body{
     align-items:center;
     margin-bottom:35px;
     padding:28px 35px;
-    background:linear-gradient(135deg,#F8F9F3,#fff7f9);
+    background:linear-gradient(135deg,#FCF7F0,#fff7f9);
     border-radius:18px;
     border:1px solid #f2d9e1;
     box-shadow:0 8px 25px rgba(139,30,63,.12);
@@ -41,12 +41,12 @@ body{
 .admin-order-header h2{
     font-size:34px;
     font-weight:700;
-    color:#8B1E3F;
+    color:#7B3515;
 }
 
 .admin-order-header p{
     margin-top:8px;
-    color: #8A9DA6;
+    color: #A28B79;
     font-size:15px;
 }
 
@@ -60,7 +60,7 @@ body{
     border:none;
     border-radius:10px;
     background:#efe7ea;
-    color:#8B1E3F;
+    color:#7B3515;
     font-size:15px;
     font-weight:600;
     cursor:pointer;
@@ -75,7 +75,7 @@ body{
     padding:13px 28px;
     border:none;
     border-radius:10px;
-    background:linear-gradient(135deg,#d84c72,#8B1E3F);
+    background:linear-gradient(135deg,#d84c72,#7B3515);
     color: #FFFFFF;
     font-weight:600;
     cursor:pointer;
@@ -94,7 +94,7 @@ body{
     margin-bottom:30px;
 }
 .admin-order-card{
-    background: #F8F9F3;
+    background: #FCF7F0;
     border:1px solid #f1d7df;
     border-radius:18px;
     padding:28px;
@@ -108,7 +108,7 @@ body{
 }
 
 .admin-order-card h3{
-    color:#8B1E3F;
+    color:#7B3515;
     font-size:22px;
     font-weight:700;
     margin-bottom:22px;
@@ -130,13 +130,13 @@ body{
 }
 
 .admin-detail-row span{
-    color: #8A9DA6;
+    color: #A28B79;
     font-size:15px;
     font-weight:500;
 }
 
 .admin-detail-row strong{
-    color:#8B1E3F;
+    color:#7B3515;
     font-size:15px;
     font-weight:600;
     text-align:right;
@@ -144,7 +144,7 @@ body{
 }
 
 .admin-order-card p{
-    color:#4B636D;
+    color:#3B2115;
     line-height:1.8;
     font-size:15px;
     margin-bottom:8px;
@@ -160,7 +160,7 @@ body{
 
     background:linear-gradient(
         180deg,
-        #F8F9F3,
+        #FCF7F0,
         #fff8fa
     );
 
@@ -172,7 +172,7 @@ body{
 
     background:linear-gradient(
         180deg,
-        #F8F9F3,
+        #FCF7F0,
         #fff6f8
     );
 
@@ -184,7 +184,7 @@ body{
 
     background:linear-gradient(
         180deg,
-        #F8F9F3,
+        #FCF7F0,
         #fff5f7
     );
 
@@ -192,13 +192,13 @@ body{
 
 .admin-order-card strong{
 
-    color:#8B1E3F;
+    color:#7B3515;
 
 }
 
 .admin-order-card span{
 
-    color:#4B636D;
+    color:#3B2115;
 
 }
 .admin-order-table{
@@ -211,13 +211,13 @@ body{
     width:100%;
     border-collapse:collapse;
     min-width:850px;
-    background: #F8F9F3;
+    background: #FCF7F0;
 }
 
 .admin-order-table thead{
     background:linear-gradient(
         135deg,
-        #8B1E3F,
+        #7B3515,
         #B32E58
     );
 }
@@ -234,7 +234,7 @@ body{
 .admin-order-table td{
     padding:18px 15px;
     border-bottom:1px solid #f4dce4;
-    color:#4B636D;
+    color:#3B2115;
     font-size:15px;
     vertical-align:middle;
 }
@@ -253,7 +253,7 @@ body{
     object-fit:cover;
     border-radius:12px;
     border:2px solid #f2d9e1;
-    background: #F8F9F3;
+    background: #FCF7F0;
     padding:4px;
 }
 
@@ -269,7 +269,7 @@ body{
 }
 
 .admin-order-bottom h3{
-    color:#8B1E3F;
+    color:#7B3515;
 }
 
 .admin-order-card select{
@@ -281,13 +281,13 @@ body{
     font-size:15px;
     margin-top:15px;
     margin-bottom:20px;
-    background: #F8F9F3;
-    color:#4B636D;
+    background: #FCF7F0;
+    color:#3B2115;
     transition:.3s;
 }
 
 .admin-order-card select:focus{
-    border-color:#8B1E3F;
+    border-color:#7B3515;
     box-shadow:0 0 0 4px rgba(139,30,63,.10);
 }
 
@@ -303,7 +303,7 @@ body{
     background:linear-gradient(
         135deg,
         #D84C72,
-        #8B1E3F
+        #7B3515
     );
     transition:.35s;
 }
@@ -326,7 +326,7 @@ body{
 }
 
 .admin-order-bottom .admin-detail-row:last-child strong{
-    color:#8B1E3F;
+    color:#7B3515;
     font-size:18px;
     font-weight:700;
 }
@@ -439,7 +439,7 @@ body{
 
     body{
 
-        background: #F8F9F3 !important;
+        background: #FCF7F0 !important;
 
     }
 
@@ -459,7 +459,7 @@ body{
 
     .admin-order-header{
 
-        background: #F8F9F3;
+        background: #FCF7F0;
         border:none;
         box-shadow:none;
         padding:0 0 20px;
@@ -469,14 +469,14 @@ body{
 
     .admin-order-header h2{
 
-        color:#4B636D;
+        color:#3B2115;
         font-size:30px;
 
     }
 
     .admin-order-header p{
 
-        color:#4B636D;
+        color:#3B2115;
 
     }
 
@@ -491,7 +491,7 @@ body{
 
         border:1px solid #ccc;
         box-shadow:none;
-        background: #F8F9F3;
+        background: #FCF7F0;
         border-radius:8px;
         page-break-inside:avoid;
 
@@ -505,7 +505,7 @@ body{
 
     .admin-order-card h3{
 
-        color:#4B636D;
+        color:#3B2115;
         border-bottom:1px solid #ccc;
 
     }
@@ -518,7 +518,7 @@ body{
 
     .admin-detail-row strong{
 
-        color:#4B636D;
+        color:#3B2115;
 
     }
 
@@ -543,7 +543,7 @@ body{
 
     .admin-order-table th{
 
-        color:#4B636D;
+        color:#3B2115;
         border:1px solid #999;
         background:#eee !important;
 
@@ -588,13 +588,13 @@ body{
     .invoice-footer h3{
 
         font-size:22px;
-        color:#4B636D;
+        color:#3B2115;
 
     }
 
     .invoice-footer p{
 
-        color:#4B636D;
+        color:#3B2115;
         margin-top:10px;
 
     }

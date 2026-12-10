@@ -41,12 +41,8 @@ export default function ProductHighlightRail({ highlights = [], placement = "rai
     if (!current) return null;
 
     const Icon = ICONS[current.icon_key] || FiTag;
-    const backgroundColor = /^#[0-9A-Fa-f]{6}$/.test(current.background_color || "")
-        ? current.background_color
-        : "#EAF4FF";
-    const textColor = /^#[0-9A-Fa-f]{6}$/.test(current.text_color || "")
-        ? current.text_color
-        : "#173B35";
+    const backgroundColor = "#3B2115";
+    const textColor = "#FFFFFF";
     const label = current.text;
 
     return (

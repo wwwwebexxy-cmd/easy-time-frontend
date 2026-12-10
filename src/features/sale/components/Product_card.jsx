@@ -6,7 +6,7 @@ import { Wishlist_post, Wishlist_delete } from "../../wishlist/api/Wishlisht_Api
 import WishlistQuery from "../../wishlist/queries/WishlistQuery";
 import { getImageUrl } from "../../../utils/imageUrl";
 import showToast from "../../../utils/toast";
-import defaultImage from "../../../assets/image_not_available.png";
+import defaultImage from "../../../assets/easytime/fabric-board.webp";
 import { hasAuthSession } from "../../auth/authUtils";
 import DirhamAmount from "../../../components/DirhamAmount";
 import ProductHighlightRail from "../../home/components/ProductHighlightRail";

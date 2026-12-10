@@ -1,1 +1,1 @@
-# Life-Line-frondend
+# Easy Time Curtains & Blinds Storefront

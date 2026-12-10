@@ -8,7 +8,7 @@ import { CgProfile } from "react-icons/cg";
 import { FaHeart } from "react-icons/fa6";
 import { FiGrid, FiHome, FiMenu } from "react-icons/fi";
 import { IoClose } from "react-icons/io5";
-import navbarlogo from './../assets/navbar-logo.png';
+import navbarlogo from '../assets/easytime/easy-time-wordmark.png';
 
 import WishlistQuery from "../features/wishlist/queries/WishlistQuery.jsx";
 import Offer_Query from "../hooks/offers/queries/Offer_Query.jsx";
@@ -19,6 +19,7 @@ import Product_Query from "../features/sale/queries/Product_Query.jsx";
 import { getImageUrl } from "../utils/imageUrl.js";
 import WelcomeBonusNotifications from "../features/welcomeBonus/components/WelcomeBonusNotifications.jsx";
 import { getProductDetailsPath } from "../utils/productUrl.js";
+import { SHOP_CATEGORIES, getShopCategoryHref } from "../config/easyTime.js";
 
 function SearchSuggestions({ products, loading, onSelect }) {
     if (loading) {
@@ -77,8 +78,7 @@ const cartLength = cart.total_items ?? 0;
 
     const navlinks = [
         { name: "Home", path: "/" },
-        { name: "Shop", path: "/shop" },
-        { name: "Categories", dropdown: true },
+        { name: "Collections", path: "/shop" },
         { name: "New Arrivals", path: "/shop?sort=new" },
         { name: "Offers", path: "/shop?offer=true", offer: offerActive },
         { name: "About", path: "/about" },
@@ -173,7 +173,7 @@ const cartLength = cart.total_items ?? 0;
 
                     <div className="nav_main2">
                         <NavLink to='/' className="logo-link topbar-logo-link">
-                            <img src={navbarlogo} alt="Life-line Medical Supplies" className="navbar-logo topbar-logo" />
+                            <img src={navbarlogo} alt="Easy Time Curtains & Blinds" className="navbar-logo topbar-logo" />
                         </NavLink>
 
                         <div className="link_flex">
@@ -193,7 +193,7 @@ const cartLength = cart.total_items ?? 0;
                                                     {/* Category Columns */}
                                                     <div className="mega_categories">
                                                         {categories.map((category) => (
-                                                            <div className="mega_column" key={category.id} className="mega_column" onMouseEnter={() => { setHoveredCategory(category); setHoveredSubcategory(null); }} >
+                                                            <div className="mega_column" key={category.id} onMouseEnter={() => { setHoveredCategory(category); setHoveredSubcategory(null); }} >
 
                                                                 <NavLink
                                                                     to={`/shop?category=${category.id}`}
@@ -336,13 +336,13 @@ const cartLength = cart.total_items ?? 0;
             <div id="mobile-navigation" className={`mobile_menu ${menuOpen ? "show" : ""}`}>
                 <div className="mobile_header">
                     <NavLink to='/' className="logo-link" style={{ marginTop: '5px' }}>
-                        <img src={navbarlogo} alt="Life-line Medical Supplies" className="navbar-logo" />
+                        <img src={navbarlogo} alt="Easy Time Curtains & Blinds" className="navbar-logo" />
                     </NavLink>
                     <button type="button" className="mobile-close-button" onClick={() => setMenuOpen(false)} aria-label="Close navigation menu"><IoClose size={25} /></button>
                 </div>
                 <ul>
                     <li><NavLink to="/" end className="mobile-menu-link" onClick={closeMenu}><span>Home</span><FaAngleRight aria-hidden="true" /></NavLink></li>
-                    <li><NavLink to="/shop" className="mobile-menu-link" onClick={closeMenu}><span>Shop</span><FaAngleRight aria-hidden="true" /></NavLink></li>
+                    <li><NavLink to="/shop" className="mobile-menu-link" onClick={closeMenu}><span>Collections</span><FaAngleRight aria-hidden="true" /></NavLink></li>
                     <li>
                         <button type="button" className="mobile-category-toggle" onClick={() => setCategoryOpen(!categoryOpen)} aria-expanded={categoryOpen}>
                         <span>Categories</span>
@@ -352,9 +352,9 @@ const cartLength = cart.total_items ?? 0;
                     </li>
                     {categoryOpen && (
                         <li className="mobile_categories">
-                            {categories.map((cat) => (
-                                <NavLink key={cat.id} to={`/shop?category=${cat.id}`} className="mobile-submenu-link" onClick={() => { setHoveredCategory(cat); setHoveredSubcategory(null); closeMenu(); }}>
-                                    <span>{cat.name}</span><FaAngleRight aria-hidden="true" />
+                            {SHOP_CATEGORIES.map((category) => (
+                                <NavLink key={category.slug} to={getShopCategoryHref(category, categories)} className="mobile-submenu-link" onClick={closeMenu}>
+                                    <span>{category.name}</span><FaAngleRight aria-hidden="true" />
                                 </NavLink>
                             ))}
                         </li>

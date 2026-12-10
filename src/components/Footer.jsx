@@ -1,88 +1,54 @@
 import "./../Footer.css";
+import footerLogo from "../assets/easytime/easy-time-wordmark.png";
+import { Link } from "react-router-dom";
+import { FaEnvelope, FaFacebookF, FaInstagram, FaMapMarkerAlt, FaPhoneAlt, FaWhatsapp } from "react-icons/fa";
+import { CONTACT_ADDRESS, CONTACT_EMAIL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_NUMBER, FACEBOOK_URL, INSTAGRAM_URL, MAP_URL, WHATSAPP_DISPLAY_NUMBER, WHATSAPP_NUMBER } from "../config/contact";
+import { SHOP_CATEGORIES, getShopCategoryHref } from "../config/easyTime";
 
-// import life-line from './../assets/life-line.jpeg'
-import footerlogo from './../assets/footer-logo.png'
-import { Link } from 'react-router-dom';
-import { FaPhoneAlt, FaEnvelope, FaMapMarkerAlt, } from "react-icons/fa";
-import { CONTACT_EMAIL, WHATSAPP_DISPLAY_NUMBER, WHATSAPP_NUMBER } from "../config/contact";
 function Footer() {
-    const whatsappUrl = WHATSAPP_NUMBER
-        ? `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hello")}`
-        : "#";
-
+    const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hello Easy Time Curtains & Blinds, I would like to know more.")}`;
 
     return (
-        <div>
-
-            <footer className="footer">
-
-                <div className="footer-container">
-
-                    <div className="footer-column brand">
-                        <img src={footerlogo} alt="Life-line Medical Supplies" className="footer-logo" />
-                        <p>Medical supplies, made easier to source.</p>
+        <footer className="footer easytime-footer">
+            <div className="footer-container">
+                <div className="footer-column brand easytime-footer-brand">
+                    <Link to="/" aria-label="Easy Time Curtains & Blinds home" className="easytime-footer-logo-link"><img src={footerLogo} alt="Easy Time Curtains & Blinds" className="footer-logo" /></Link>
+                    <p>Made to measure. Made for your home.</p>
+                    <div className="easytime-footer-socials">
+                        <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="Instagram"><FaInstagram /></a>
+                        <a href={FACEBOOK_URL} target="_blank" rel="noopener noreferrer" aria-label="Facebook"><FaFacebookF /></a>
                     </div>
-
-                    <div className="footer-column">
-                        <h3>Quick Links</h3>
-
-                        <ul>
-                            <li><Link to="/">Home</Link></li>
-                            <li><Link to="/shop">Shop</Link></li>
-                            <li><Link to="/shop">Categories</Link></li>
-                            <li><Link to="/shop?offer=true">Offers</Link></li>
-                            <li><Link to="/about">About Us</Link></li>
-                            <li><Link to="/contact">Contact Us</Link></li>
-                        </ul>
-                    </div>
-
-                    <div className="footer-column">
-                        <h3>Enquiries</h3>
-
-                        <ul>
-                            <li><Link to="/profile">My Account</Link></li>
-                            <li><Link to="/myorders">Track Order</Link></li>
-                            <li><Link to="/contact">Availability &amp; quotations</Link></li>
-
-                        </ul>
-                    </div>
-
-                    <div className="footer-column">
-                        <h3>Contact Us</h3>
-
-                        <ul className="contact">
-                            {WHATSAPP_NUMBER && <li><a href={whatsappUrl} target="_blank" rel="noopener noreferrer"><FaPhoneAlt /> {WHATSAPP_DISPLAY_NUMBER}</a></li>}
-
-                            <li>
-                                <FaEnvelope />  <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
-                            </li>
-
-                            <li>
-                                <FaMapMarkerAlt /> Project location to be configured
-                            </li>
-                        </ul>
-                    </div>
-
-                    <div className="footer-column payment">
-                        <h3>Contact our team</h3>
-
-                        <div className="payment-options">
-                            <span>Product enquiries</span>
-                            <span>Quotation support</span>
-                        </div>
-                    </div>
-
                 </div>
 
-            </footer>
+                <div className="footer-column">
+                    <h3>Explore</h3>
+                    <ul>
+                        <li><Link to="/">Home</Link></li>
+                        <li><Link to="/shop">Shop all</Link></li>
+                        <li><Link to="/shop?sort=new">New arrivals</Link></li>
+                        <li><Link to="/about">About Easy Time</Link></li>
+                        <li><Link to="/contact">Contact</Link></li>
+                    </ul>
+                </div>
 
-            <div className="copyright">
-                © 2026 life-line. All Rights Reserved.
+                <div className="footer-column">
+                    <h3>Collections</h3>
+                    <ul>{SHOP_CATEGORIES.map((category) => <li key={category.slug}><Link to={getShopCategoryHref(category)}>{category.name}</Link></li>)}</ul>
+                </div>
+
+                <div className="footer-column contact easytime-footer-contact">
+                    <h3>Let&apos;s connect</h3>
+                    <ul>
+                        <li><FaPhoneAlt aria-hidden="true" /><a href={`tel:+${CONTACT_PHONE_NUMBER}`}>{CONTACT_PHONE_DISPLAY}</a></li>
+                        <li><FaWhatsapp aria-hidden="true" /><a href={whatsappUrl} target="_blank" rel="noopener noreferrer">{WHATSAPP_DISPLAY_NUMBER}</a></li>
+                        <li><FaEnvelope aria-hidden="true" /><a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a></li>
+                        <li><FaMapMarkerAlt aria-hidden="true" /><a href={MAP_URL} target="_blank" rel="noopener noreferrer">{CONTACT_ADDRESS}</a></li>
+                    </ul>
+                </div>
             </div>
-
-        </div>
-    )
+            <div className="copyright">© {new Date().getFullYear()} Easy Time Curtains &amp; Blinds. All rights reserved.</div>
+        </footer>
+    );
 }
 
-export default Footer
-
+export default Footer;

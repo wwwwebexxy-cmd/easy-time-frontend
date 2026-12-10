@@ -41,7 +41,7 @@
 
 .product-related-products-header p {
     margin: 0 0 5px;
-    color: #7d0930;
+    color: #7B3515;
     font-size: 12px;
     font-weight: 700;
     letter-spacing: 0.12em;
@@ -110,12 +110,12 @@
 }
 
 .product-related-product-info strong {
-    color: #7d0930;
+    color: #7B3515;
     font-size: 15px;
 }
 
 .product-related-product-info span {
-    color: #4B636D;
+    color: #3B2115;
     font-size: 13px;
     font-weight: 600;
 }
@@ -144,15 +144,15 @@
     align-items: center;
     gap: 8px;
     font-size: 14px;
-    color: #4B636D;
+    color: #3B2115;
 }
 .toshop a {
     text-decoration: none;
-    color: #4B636D;
+    color: #3B2115;
     font-weight: 500;
 }
 .toshop a:hover {
-    color: #7d0930;
+    color: #7B3515;
 }
 
 .single-product {
@@ -221,7 +221,7 @@
     padding: 5px;
     border: 0;
     border-radius: 50%;
-    color: #4B636D;
+    color: #3B2115;
     background: rgba(255, 255, 255, .88);
     box-shadow: 0 2px 8px rgba(38, 64, 72, .16);
     cursor: pointer;
@@ -335,7 +335,7 @@
     padding: 0;
     border: 0;
     background: transparent;
-    color: #7d0930;
+    color: #7B3515;
     font-size: 14px;
     font-weight: 600;
     cursor: pointer;
@@ -347,7 +347,7 @@
 }
 
 .product-content-toggle:focus-visible {
-    outline: 2px solid #7d0930;
+    outline: 2px solid #7B3515;
     outline-offset: 3px;
     border-radius: 2px;
 }
@@ -436,11 +436,11 @@
 }
 
 .color:hover {
-    border-color: #7d0930;
+    border-color: #7B3515;
 }
 
 .active-color {
-    border: 2px solid #7d0930;
+    border: 2px solid #7B3515;
     padding: 2px;
     background-clip: content-box;
 }
@@ -465,7 +465,7 @@
 
 .size-btn:hover:not(:disabled) {
     border-color: #d88a1a;
-    background: #EAF4ED;
+    background: #F3E7D8;
     box-shadow: 0 3px 9px rgba(216, 138, 26, 0.16);
     transform: translateY(-1px);
 }

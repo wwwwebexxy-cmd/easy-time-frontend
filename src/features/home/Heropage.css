@@ -13,7 +13,7 @@
     overflow: hidden;
     display: flex;
     align-items: center;
-    background: #f0f0f0;
+    background: #F2EEE8;
 }
 
 .promo-slides {
@@ -344,8 +344,8 @@
 }
 
 .shop-btn-premium:hover {
-    background: #2F8D45;
-    border-color: #2F8D45;
+    background: #A64F1C;
+    border-color: #A64F1C;
     color: #fff;
     transform: translateY(-2px);
     box-shadow: 0 10px 25px rgba(0,0,0,0.1);
@@ -653,8 +653,8 @@
 .hero-page-wrapper .shop-btn-premium:hover,
 .hero-page-wrapper .shop-btn-premium:focus-visible,
 .hero-page-wrapper .shop-btn-premium:active {
-    background: #2F8D45;
-    border-color: #2F8D45;
+    background: #A64F1C;
+    border-color: #A64F1C;
     color: #fff;
     box-shadow: none;
     transform: none;

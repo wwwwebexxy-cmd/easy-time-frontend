@@ -1,111 +1,72 @@
-import React, { useEffect, useRef } from "react";
-import '../styles/About.css';
+import "../styles/About.css";
+import { Link } from "react-router-dom";
+import livingRoomImage from "../../../assets/easytime/living-room.webp";
+import carpetImage from "../../../assets/easytime/carpet-flooring.webp";
+import sofaImage from "../../../assets/easytime/sofa-upholstery.webp";
 
-import brandLogo from "../../../assets/navbar-logo.png";
+const services = [
+    { title: "Curtains", description: "Print and texture, blackout, Roman, sheer, wave and ripplefold, linen and cotton, children's, and motorized curtains." },
+    { title: "Blinds", description: "Roller, blackout, Roman, motorized, vertical and Venetian blinds made to suit your windows." },
+    { title: "Carpet flooring", description: "Comfortable, durable carpet with careful measuring and professional installation for homes and commercial spaces." },
+    { title: "Sofa upholstery", description: "Refresh, restore or reupholster your sofa with a tailored finish and a considered choice of fabrics." },
+];
 
-import { useNavigate } from "react-router-dom";
-
-const About = () => {
-    const navigate = useNavigate();
-
-    const pillars = [
-        {
-            title: "Reliable sourcing",
-            text: "We organise healthcare supplies with clear product information so teams can make practical sourcing decisions."
-        },
-        {
-            title: "Practical service",
-            text: "Our team provides a straightforward route to product enquiries, availability checks and quotations."
-        },
-        {
-            title: "Quality-minded",
-            text: "We aim to present dependable medical supplies accurately and communicate what we can support."
-        }
-    ];
-
+function About() {
     return (
-        <div className="about-modern-wrapper">
-            
-            {/* Hero Section */}
-            <section className="about-modern-hero about-fade">
-                <div className="hero-text-content">
-                    <span className="hero-eyebrow">LIFELINE MEDICAL SUPPLIES</span>
-                    <h1 className="hero-display">
-                        Medical supplies,<br />
-                        <span className="hero-italic">made easier to source.</span>
-                    </h1>
-                    <p className="hero-subtext">
-                        A dependable supply partner focused on quality, trust and practical service.
-                    </p>
-                    <button className="hero-modern-btn" onClick={() => navigate('/shop')}>
-                        Browse categories <span className="arrow">→</span>
-                    </button>
+        <main className="easytime-about">
+            <section className="easytime-about-hero">
+                <div className="easytime-about-copy">
+                    <span className="easytime-eyebrow">EASY TIME CURTAINS &amp; BLINDS</span>
+                    <h1>Thoughtful details.<br /><em>Spaces transformed.</em></h1>
+                    <p>We help bring warmth, comfort and character to homes, offices and commercial spaces with carefully selected window and interior solutions.</p>
+                    <Link className="easytime-button easytime-button--primary" to="/contact">Talk to our team <span aria-hidden="true">→</span></Link>
                 </div>
-                <div className="hero-image-content">
-                    <div className="image-frame">
-                        <img src={brandLogo} alt="Lifeline Medical Supplies" className="about-brand-image" />
-                    </div>
+                <div className="easytime-about-image-frame">
+                    <img src={livingRoomImage} alt="A calm living room finished with layered curtains" />
+                    <span className="easytime-about-experience"><strong>15+</strong><span>years of<br />experience</span></span>
                 </div>
             </section>
 
-            {/* Split Story Section */}
-            <section className="about-modern-story about-fade">
-                <div className="story-left">
-                    <div className="story-sticky">
-                        <h2>Built around <i>dependable supply</i>.</h2>
-                        <p>
-                            Lifeline Medical Supplies is positioned as a practical healthcare-supplies
-                            distributor and sourcing partner for organisations that value clarity and consistency.
-                        </p>
-                        <p>
-                            We keep the experience focused: organised categories, useful product information
-                            and a clear route to an enquiry or quotation.
-                        </p>
-
-                        <div className="story-highlights">
-                            <div className="highlight-box">
-                                <span className="highlight-title">Clear categories</span>
-                                <span className="highlight-text">Find the supply areas relevant to your organisation without unnecessary clutter.</span>
-                            </div>
-                            <div className="highlight-box">
-                                <span className="highlight-title">Straightforward enquiries</span>
-                                <span className="highlight-text">Contact our team to ask about availability and quotations.</span>
-                            </div>
-                        </div>
-
-                    </div>
+            <section className="easytime-about-story">
+                <div className="easytime-about-story-mark" aria-hidden="true">✦</div>
+                <div>
+                    <span className="easytime-eyebrow">OUR APPROACH</span>
+                    <h2>Made to measure.<br />Made with care.</h2>
                 </div>
-                <div className="story-right">
-                    <img src={brandLogo} alt="Lifeline Medical Supplies" className="story-vibe-img about-brand-image" />
+                <div className="easytime-about-story-copy">
+                    <p>At Easy Time Curtains &amp; Blinds, we help transform homes, offices and commercial spaces with thoughtfully selected curtains and blinds. Our team brings together careful measurements and professional installation for comfort, light control and a refined finish.</p>
+                    <p>From choosing fabrics and colours to the final fitting, we pay attention to the details that make a space feel like yours. We also provide carpet flooring and sofa upholstery services for a more complete interior.</p>
                 </div>
             </section>
 
-            {/* Values / Pillars - Humanized Grid */}
-            <section className="about-human-values about-fade">
-                <div className="values-header">
-                    <h2>Our Philosophy</h2>
-                    <p>Trust, quality and reliable supply guide our service.</p>
-                </div>
-                <div className="values-grid">
-                    {pillars.map((pillar, index) => (
-                        <div className="value-card" key={index}>
-                            <h3>{pillar.title}</h3>
-                            <p>{pillar.text}</p>
-                        </div>
+            <section className="easytime-about-services" aria-labelledby="easytime-services-title">
+                <header className="easytime-about-section-heading">
+                    <span className="easytime-eyebrow">OUR SERVICES</span>
+                    <h2 id="easytime-services-title">Finishing touches for every space.</h2>
+                </header>
+                <div className="easytime-about-service-grid">
+                    {services.map((service, index) => (
+                        <article className="easytime-about-service" key={service.title}>
+                            <span>0{index + 1}</span>
+                            <h3>{service.title}</h3>
+                            <p>{service.description}</p>
+                        </article>
                     ))}
                 </div>
             </section>
 
-            {/* Editorial Quote */}
-            <section className="about-modern-quote about-fade">
-                <blockquote>
-                    "Trust. Quality. Reliable supply."
-                </blockquote>
-                <div className="quote-author">— Lifeline Medical Supplies</div>
+            <section className="easytime-about-feature">
+                <img src={carpetImage} alt="Comfortable carpet flooring installed in a bright room" loading="lazy" />
+                <div className="easytime-about-feature-copy">
+                    <span className="easytime-eyebrow">COMFORT IN EVERY DETAIL</span>
+                    <h2>Bring the room together.</h2>
+                    <p>Carpet flooring adds comfort, warmth and sound absorption. Refreshed sofa upholstery gives well-loved seating a tailored new finish.</p>
+                    <Link className="easytime-text-link" to="/contact">Ask about a free home visit <span aria-hidden="true">→</span></Link>
+                </div>
+                <img className="easytime-about-sofa" src={sofaImage} alt="Soft cushions and tailored sofa upholstery" loading="lazy" />
             </section>
-
-        </div>
+        </main>
     );
-};
+}
 
 export default About;

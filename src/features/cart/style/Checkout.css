@@ -22,7 +22,7 @@
 .life-line-checkout-title{
     font-size:34px;
     font-weight:600;
-    color: #4B636D;
+    color: #3B2115;
     margin-bottom:8px;
     letter-spacing:-.5px;
 }
@@ -63,7 +63,7 @@
 }
 
 .life-line-checkout-card:hover{
-    border-color: #E2E6E0;
+    border-color: #E8DCCF;
     box-shadow:0 8px 24px rgba(0,0,0,.06);
 }
 
@@ -78,12 +78,12 @@
 .life-line-checkout-card h2{
     font-size:21px;
     font-weight:600;
-    color: #4B636D;
+    color: #3B2115;
 }
 
 .life-line-add-address-btn{
     border:none;
-    background:#2F8D45;
+    background:#A64F1C;
     color: #FFFFFF;
     padding:10px 18px;
     border-radius:8px;
@@ -94,7 +94,7 @@
 }
 
 .life-line-add-address-btn:hover{
-    background:#246D36;
+    background:#7B3515;
 }
 
 .life-line-add-address-btn:active{
@@ -119,17 +119,17 @@
 
 .life-line-address-card:hover{
     border-color:#c7c7c7;
-    background:#F8F9F3;
+    background:#FCF7F0;
 }
 
 .life-line-address-card.active{
-    border-color:#2F8D45;
-    background:#EAF4ED;
+    border-color:#A64F1C;
+    background:#F3E7D8;
 }
 
 .life-line-address-card input{
     margin-top:4px;
-    accent-color:#2F8D45;
+    accent-color:#A64F1C;
 }
 
 .life-line-address-info{
@@ -140,13 +140,13 @@
 .life-line-address-info h4{
     font-size:17px;
     font-weight:600;
-    color: #4B636D;
+    color: #3B2115;
     margin-bottom:6px;
 }
 
 .life-line-address-info p{
     font-size:14px;
-    color: #4B636D;
+    color: #3B2115;
     line-height:1.6;
     margin-bottom:2px;
 }
@@ -170,13 +170,13 @@
 .life-line-payment-title{
     font-size:16px;
     font-weight:600;
-    color: #4B636D;
+    color: #3B2115;
     margin-bottom:5px;
 }
 
 .life-line-payment-card p{
     font-size:14px;
-    color: #4B636D;
+    color: #3B2115;
     line-height:1.6;
 }
 
@@ -193,13 +193,13 @@
 
 .life-line-payment-option:hover,
 .life-line-payment-option.active{
-    border-color:#2F8D45;
+    border-color:#A64F1C;
     background:#FFF8EC;
 }
 
 .life-line-payment-option input{
     margin-top:3px;
-    accent-color:#2F8D45;
+    accent-color:#A64F1C;
 }
 
 .life-line-payment-option span{
@@ -209,7 +209,7 @@
 }
 
 .life-line-payment-option strong{
-    color:#4B636D;
+    color:#3B2115;
     font-size:14px;
 }
 
@@ -224,7 +224,7 @@
     border:1px dashed #d7d7d7;
     border-radius:10px;
     text-align:center;
-    color: #4B636D;
+    color: #3B2115;
     font-size:15px;
 }
 .life-line-summary-item{
@@ -244,7 +244,7 @@
     height:96px;
     border-radius:10px;
     overflow:hidden;
-    background:#f7f7f7;
+    background:#F5EEE6;
     flex-shrink:0;
 }
 
@@ -268,7 +268,7 @@
 .life-line-summary-details h4{
     font-size:16px;
     font-weight:600;
-    color: #4B636D;
+    color: #3B2115;
     margin-bottom:6px;
     line-height:1.4;
     overflow-wrap:anywhere;
@@ -277,14 +277,14 @@
 
 .life-line-summary-details p{
     font-size:13px;
-    color: #4B636D;
+    color: #3B2115;
     margin-bottom:4px;
 }
 
 .life-line-summary-price{
     font-size:17px;
     font-weight:600;
-    color: #4B636D;
+    color: #3B2115;
     white-space:nowrap;
 }
 
@@ -301,7 +301,7 @@
     align-items:center;
     margin-bottom:14px;
     font-size:15px;
-    color: #4B636D;
+    color: #3B2115;
 }
 
 .life-line-summary-row:last-child{
@@ -312,7 +312,7 @@
     min-width: 0;
     overflow-wrap: anywhere;
     font-weight:500;
-    color: #4B636D;
+    color: #3B2115;
 }
 
 .life-line-summary-row span:first-child{
@@ -343,7 +343,7 @@
 }
 
 .life-line-grand-total strong{
-    color:#4B636D;
+    color:#3B2115;
 }
 
 .life-line-shipping-free{
@@ -361,7 +361,7 @@
 .life-line-payment-note{
     margin-top:18px;
     font-size:13px;
-    color: #4B636D;
+    color: #3B2115;
     text-align:center;
     line-height:1.6;
 }
@@ -370,7 +370,7 @@
     height:52px;
     border:none;
     border-radius:10px;
-    background:#2F8D45;
+    background:#A64F1C;
     color: #FFFFFF;
     font-size:15px;
     font-weight:600;
@@ -379,7 +379,7 @@
 }
 
 .life-line-checkout-btn:hover{
-    background:#246D36;
+    background:#7B3515;
     box-shadow:0 10px 24px rgba(139,47,69,.22);
 }
 
@@ -400,7 +400,7 @@
     min-height:60vh;
     font-size:18px;
     font-weight:600;
-    color:#4B636D;
+    color:#3B2115;
 
 }
 
@@ -420,7 +420,7 @@
     margin:0;
     font-size:18px;
     font-weight:600;
-    color: #4B636D;
+    color: #3B2115;
 }
 
 .life-line-grand-total small{
@@ -434,7 +434,7 @@
     margin:0;
     font-size:28px;
     font-weight:700;
-    color:#2F8D45;
+    color:#A64F1C;
     letter-spacing:-.5px;
 }
 

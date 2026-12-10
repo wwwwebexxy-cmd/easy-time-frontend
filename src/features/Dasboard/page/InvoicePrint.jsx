@@ -4,7 +4,7 @@ import client from "../../../lib/ApiClient";
 import "../styles/Invoice.css";
 import { getImageUrl } from "../../../utils/imageUrl";
 import DirhamAmount from "../../../components/DirhamAmount";
-import { CONTACT_EMAIL } from "../../../config/contact";
+import { CONTACT_ADDRESS, CONTACT_EMAIL, CONTACT_PHONE_DISPLAY } from "../../../config/contact";
 
 const Invoice = () => {
 
@@ -112,11 +112,11 @@ const Invoice = () => {
                     <div className="invoice-company">
 
                         <h1>
-                            life-line
+                            Easy Time Curtains &amp; Blinds
                         </h1>
 
                         <p>
-                            Project location to be configured
+                            {CONTACT_ADDRESS}<br />{CONTACT_PHONE_DISPLAY}
                         </p>
 
                         <p>
@@ -411,7 +411,7 @@ const Invoice = () => {
 
                         <p>
                             Thank you for shopping with
-                            <strong> life-line </strong>.
+                            <strong> Easy Time Curtains &amp; Blinds </strong>.
                         </p>
 
                         <p>

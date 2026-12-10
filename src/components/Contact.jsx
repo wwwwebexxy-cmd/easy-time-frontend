@@ -1,9 +1,32 @@
 import { useState } from "react";
-import "./../Contact.css"
+import "./../Contact.css";
 import { getAuthValue } from "../features/auth/authUtils";
-import { WHATSAPP_NUMBER } from "../config/contact";
+import {
+    CONTACT_ADDRESS,
+    CONTACT_EMAIL,
+    CONTACT_PHONE_DISPLAY,
+    CONTACT_PHONE_NUMBER,
+    FACEBOOK_URL,
+    INSTAGRAM_URL,
+    MAP_URL,
+    WHATSAPP_DISPLAY_NUMBER,
+    WHATSAPP_NUMBER,
+} from "../config/contact";
+import { FaEnvelope, FaFacebookF, FaInstagram, FaMapMarkerAlt, FaPhoneAlt, FaWhatsapp } from "react-icons/fa";
 
-const ContactUs = () => {
+const contactLinks = [
+    { label: "Call us", value: CONTACT_PHONE_DISPLAY, href: `tel:+${CONTACT_PHONE_NUMBER}`, Icon: FaPhoneAlt },
+    { label: "WhatsApp", value: WHATSAPP_DISPLAY_NUMBER, href: `https://wa.me/${WHATSAPP_NUMBER}`, Icon: FaWhatsapp },
+    { label: "Email", value: CONTACT_EMAIL, href: `mailto:${CONTACT_EMAIL}`, Icon: FaEnvelope },
+    { label: "Visit us", value: CONTACT_ADDRESS, href: MAP_URL, Icon: FaMapMarkerAlt },
+];
+
+const socialLinks = [
+    { label: "Instagram", href: INSTAGRAM_URL, Icon: FaInstagram },
+    { label: "Facebook", href: FACEBOOK_URL, Icon: FaFacebookF },
+];
+
+function ContactUs() {
     const [formData, setFormData] = useState(() => ({
         name: getAuthValue("first_name"),
         email: getAuthValue("email"),
@@ -12,247 +35,59 @@ const ContactUs = () => {
         message: "",
     }));
 
-    const handleChange = (e) => {
-        setFormData({
-            ...formData,
-            [e.target.name]: e.target.value,
-        });
-    };
+    const handleChange = (event) => setFormData((current) => ({ ...current, [event.target.name]: event.target.value }));
 
-    const sendWhatsApp = (e) => {
-        e.preventDefault();
-
-        const { name, email, phone, subject, message } = formData;
-
-        if (!name || !email || !phone || !subject || !message) {
-            alert("Please fill in all fields.");
-            return;
-        }
-
-        if (!WHATSAPP_NUMBER) {
-            alert("WhatsApp contact is not configured yet.");
-            return;
-        }
-
-        const text = `Hello Team,
-
-Name: ${name}
-
-Email: ${email}
-
-Phone: ${phone}
-
-Subject: ${subject}
-
-Message:
-${message}
-
-Thank you.`;
-
-        const messageWindow = window.open(
-            `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`,
-            "_blank",
-            "noopener,noreferrer"
-        );
+    const sendWhatsApp = (event) => {
+        event.preventDefault();
+        const text = `Hello Easy Time Curtains & Blinds,\n\nName: ${formData.name}\nEmail: ${formData.email}\nPhone: ${formData.phone}\nSubject: ${formData.subject}\n\nMessage:\n${formData.message}`;
+        const messageWindow = window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(text)}`, "_blank", "noopener,noreferrer");
         if (messageWindow) messageWindow.opener = null;
     };
 
     return (
-        <div className="contact-page">
-
+        <section className="contact-page easytime-contact" id="contact" aria-labelledby="easytime-contact-title">
             <div className="contact-header">
-
-                <span className="contact-tag">
-                    CONTACT US
-                </span>
-
-                <h1>
-                    Enquire about medical supplies
-                </h1>
-
-                <p>
-                    Contact our team to enquire about availability,
-                    product information and quotations.
-                    Fill out the form below and send us
-                    a message directly on WhatsApp.
-                </p>
-
+                <span className="contact-tag easytime-eyebrow">LET&apos;S CONNECT</span>
+                <h2 id="easytime-contact-title">A beautiful room starts with a conversation.</h2>
+                <p>Tell us about your windows, fabrics or interior project. Our team will help with the next step.</p>
             </div>
 
             <div className="contact-container">
-
-                {/* Left */}
-
-                <div className="contact-info">
-
-                    <h2>Contact our team</h2>
-
-                    <div className="info-box">
-
-                        <h4>Enquiries</h4>
-
-                        <p>
-                            Availability and quotations
-                        </p>
-
-                        <p>
-                            Share the products or categories you need.
-                        </p>
-
+                <aside className="contact-info">
+                    <h3>We&apos;re here to help transform your space.</h3>
+                    <p className="easytime-contact-lede">Call, message or visit us in Sharjah. We also serve projects in Dubai and across the UAE.</p>
+                    <div className="easytime-contact-links">
+                        {contactLinks.map(({ label, value, href, Icon }) => (
+                            <a className="easytime-contact-link" href={href} key={label} target={label === "Visit us" || label === "WhatsApp" ? "_blank" : undefined} rel={label === "Visit us" || label === "WhatsApp" ? "noopener noreferrer" : undefined}>
+                                <span className="easytime-contact-icon"><Icon aria-hidden="true" /></span>
+                                <span><small>{label}</small><strong>{value}</strong></span>
+                            </a>
+                        ))}
                     </div>
-
-                    <div className="info-box">
-
-                        <h4>What to include</h4>
-
-                        <p>
-                            Include quantities, preferred specifications and any timing requirements when known.
-                        </p>
-
+                    <div className="easytime-social-links" aria-label="Follow Easy Time Curtains & Blinds">
+                        <span>Follow along</span>
+                        {socialLinks.map(({ label, href, Icon }) => <a href={href} target="_blank" rel="noopener noreferrer" aria-label={label} key={label}><Icon aria-hidden="true" /></a>)}
                     </div>
+                </aside>
 
-                    <div className="info-box">
-
-                        <h4>Product details</h4>
-
-                        <p>
-                            Send us a WhatsApp message and our team will follow up with practical next steps.
-                        </p>
-
+                <form className="contact-form" onSubmit={sendWhatsApp}>
+                    <div className="easytime-contact-form-heading">
+                        <span className="easytime-eyebrow">PLAN YOUR SPACE</span>
+                        <h3>Request a call back</h3>
+                        <p>Share a few details and continue the conversation with us on WhatsApp.</p>
                     </div>
-
-                </div>
-
-                {/* Right */}
-
-                <form
-                    className="contact-form"
-                    onSubmit={sendWhatsApp}
-                >
-
-                    <div className="input-group">
-
-                        <label>
-                            Full Name
-                        </label>
-
-                        <input
-                            type="text"
-                            name="name"
-                            value={formData.name}
-                            onChange={handleChange}
-                        />
-
-
-
+                    <div className="easytime-form-grid">
+                        <div className="input-group"><label htmlFor="contact-name">Full name</label><input id="contact-name" type="text" name="name" value={formData.name} onChange={handleChange} autoComplete="name" required /></div>
+                        <div className="input-group"><label htmlFor="contact-email">Email address</label><input id="contact-email" type="email" name="email" value={formData.email} onChange={handleChange} autoComplete="email" required /></div>
+                        <div className="input-group"><label htmlFor="contact-phone">Phone number</label><input id="contact-phone" type="tel" name="phone" value={formData.phone} onChange={handleChange} autoComplete="tel" required /></div>
+                        <div className="input-group"><label htmlFor="contact-subject">I&apos;m interested in</label><select id="contact-subject" name="subject" value={formData.subject} onChange={handleChange} required><option value="">Choose a collection</option><option>Made-to-measure curtains</option><option>Blinds</option><option>Carpet flooring</option><option>Sofa upholstery</option><option>Other interior products</option><option>Free home visit</option></select></div>
+                        <div className="input-group easytime-message-field"><label htmlFor="contact-message">Tell us about your space</label><textarea id="contact-message" rows="4" name="message" placeholder="Room measurements, preferred styles, or any questions..." value={formData.message} onChange={handleChange} required /></div>
                     </div>
-
-                    <div className="input-group">
-
-                        <label>
-                            Email Address
-                        </label>
-
-                        <input
-                            type="email"
-                            name="email"
-                            value={formData.email}
-                            onChange={handleChange}
-                        />
-
-                    </div>
-
-                    <div className="input-group">
-
-                        <label>
-                            Phone Number
-                        </label>
-
-                        <input
-                            type="text"
-                            name="phone"
-                            placeholder="Enter your phone number"
-                            value={formData.phone}
-                            onChange={handleChange}
-                        />
-
-                    </div>
-
-                    <div className="input-group">
-
-                        <label>
-                            Subject
-                        </label>
-
-                        <select
-                            name="subject"
-                            value={formData.subject}
-                            onChange={handleChange}
-                        >
-
-                            <option value="">
-                                Select a Subject
-                            </option>
-
-                            <option>
-                                Product Enquiry
-                            </option>
-
-                            <option>
-                                Availability enquiry
-                            </option>
-
-                            <option>
-                                Quotation request
-                            </option>
-
-                            <option>
-                                Product information
-                            </option>
-
-                            <option>
-                                Supply support
-                            </option>
-
-                            <option>
-                                General enquiry
-                            </option>
-
-                        </select>
-
-                    </div>
-
-                    <div className="input-group">
-
-                        <label>
-                            Message
-                        </label>
-
-                        <textarea
-                            rows="6"
-                            name="message"
-                            placeholder="Write your message..."
-                            value={formData.message}
-                            onChange={handleChange}
-                        />
-
-                    </div>
-
-                    <button
-                        className="whatsapp-btn"
-                        type="submit"
-                    >
-
-                        Send via WhatsApp →
-
-                    </button>
-
+                    <button className="whatsapp-btn" type="submit"><FaWhatsapp aria-hidden="true" /> Continue on WhatsApp</button>
                 </form>
-
             </div>
-
-        </div>
+        </section>
     );
-};
+}
 
 export default ContactUs;

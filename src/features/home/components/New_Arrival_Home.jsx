@@ -14,6 +14,7 @@ import { getHomepageProductPricing } from "../utils/productPricing";
 import ProductHighlightRail from "./ProductHighlightRail";
 import ProductMessageRail from "./ProductMessageRail";
 import { getProductDetailsPath } from "../../../utils/productUrl";
+import textileImage from "../../../assets/easytime/fabric-board.webp";
 
 const MAX_PRODUCTS_PER_SECTION = 16;
 const hasValue = (value) => value !== null && value !== undefined && value !== "";
@@ -42,7 +43,7 @@ function New_Arrival_Home({
     products,
     totalCount,
     title = "New Arrivals",
-    subtitle = "Explore the latest available medical supplies.",
+    subtitle = "Fresh ideas for curtains, blinds and the finishing details.",
     viewAllTo = "/shop?sort=new",
     showNewBadge = false,
     tone = "new",
@@ -157,7 +158,7 @@ function New_Arrival_Home({
                                             </div>
                                         ) : null}
                                         <div className="product-image-stage">
-                                            <img src={image ? getImageUrl(image) : undefined} alt={item.name} className="product-img" />
+                                            <img src={image ? getImageUrl(image) : textileImage} alt={item.name || "Easy Time fabric collection"} className="product-img" />
                                             <button type="button" className="quick-add-btn" onClick={(event) => { event.stopPropagation(); navigate(productDetailsPath); }}>VIEW PRODUCT</button>
                                         </div>
                                         <button type="button" className={`wishlist-btn ${isWishlisted ? "is-wishlisted" : ""}`} onClick={(event) => addToWishlist(item, event)} aria-label={isWishlisted ? "Remove from wishlist" : "Add to wishlist"}>{isWishlisted ? <FaHeart className="heart-icon" /> : <FaRegHeart className="heart-icon" />}</button>

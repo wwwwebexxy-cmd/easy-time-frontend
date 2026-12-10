@@ -16,6 +16,7 @@ import { addToCart_Post } from "../api/AddToCart_Api";
 import RelatedProductsModal from "../components/RelatedProductsModal";
 import { relatedProductsFromResponse } from "../components/relatedProducts";
 import { relatedProductsGet } from "../../sale/api/ProductApi";
+import livingRoomImage from "../../../assets/easytime/living-room.webp";
 
 import WishlistQuery from "../../wishlist/queries/WishlistQuery";
 import {
@@ -239,7 +240,7 @@ function relatedProductImage(product) {
     const images = Array.isArray(variants[0]?.images) ? variants[0].images : [];
     const primaryImage = images.find((image) => image?.is_primary) || images[0];
 
-    return product?.product_image || product?.image || primaryImage?.image || primaryImage?.url || "";
+    return primaryImage?.image || primaryImage?.url || product?.product_image || product?.image || "";
 }
 
 function relatedProductPrice(product) {
@@ -631,8 +632,8 @@ function Single_product() {
         const selectedImage = activeImage
             || selectedVariant.images?.find((image) => image.is_primary)?.image
             || selectedVariant.images?.[0]?.image;
-        const imageUrl = selectedImage ? getImageUrl(selectedImage) : "/life-line.jpeg";
-        const description = (descriptionText || `Shop ${productHeading} at LIFE-LINE.`)
+        const imageUrl = selectedImage ? getImageUrl(selectedImage) : new URL(livingRoomImage, window.location.origin).href;
+        const description = (descriptionText || `Discover ${productHeading} at Easy Time Curtains & Blinds.`)
             .replace(/\s+/g, " ")
             .slice(0, 200);
         const url = new URL(
@@ -646,7 +647,7 @@ function Single_product() {
         ).href;
 
         return updateProductMetadata({
-            title: `${productHeading} | LIFE-LINE`,
+            title: `${productHeading} | Easy Time Curtains & Blinds`,
             description,
             url,
             image: imageUrl,
@@ -864,8 +865,8 @@ function Single_product() {
             storage: selectedStorageLabel,
         });
         const shareUrl = new URL(sharePath, window.location.origin).href;
-        const shareTitle = `${productHeading} | LIFE-LINE`;
-        const shareText = `Check out ${productHeading} on LIFE-LINE.`;
+        const shareTitle = `${productHeading} | Easy Time Curtains & Blinds`;
+        const shareText = `Discover ${productHeading} at Easy Time Curtains & Blinds.`;
 
         try {
             if (typeof navigator !== "undefined" && typeof navigator.share === "function") {
@@ -912,7 +913,7 @@ function Single_product() {
                     <div className="main-image-wrapper">
                         <div className="main-image" style={{ cursor: 'pointer' }}>
                             <button className="wishlist-icon" onClick={(e) => { e.stopPropagation(); addToWishlist(); }}>
-                                {isWishlisted ? <FaHeart color="#fd0707ff" /> : <FaRegHeart color="#4B636D" />}
+                                {isWishlisted ? <FaHeart color="#fd0707ff" /> : <FaRegHeart color="#3B2115" />}
                             </button>
                             <button
                                 type="button"
