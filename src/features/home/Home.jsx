@@ -20,6 +20,7 @@ function Home() {
     const { data: homepageData = {} } = Homepage_Query();
 
     const categories = asArray(homepageData.categories);
+    const heroBanners = asArray(homepageData.hero_banners);
     const newArrivals = homepageData.new_arrivals;
     const trendingNow = homepageData.trending_now;
     const topDeals = homepageData.top_deals;
@@ -29,7 +30,7 @@ function Home() {
 
     return (
         <main className="homepage-discovery easytime-home">
-            <EasyTimeHero />
+            <EasyTimeHero banners={heroBanners} />
             <EasyTimeCategorySection availableCategories={categories} />
 
             <New_Arrival_Home
@@ -40,10 +41,10 @@ function Home() {
                 showNewBadge
                 tone="new"
             />
-            <HomepageProductSection title="Trending now" eyebrow="Popular right now" section={trendingNow} tone="trending" />
-            <HomepageProductSection title="Top deals" eyebrow="Special selections" section={topDeals} tone="deals" />
-            <HomepageProductSection title="Best sellers" eyebrow="Customer favourites" section={bestSellers} tone="bestsellers" />
-            <HomepageProductSection title="Just for you" eyebrow="Picked for your space" section={justForYou} tone="personal" />
+            <HomepageProductSection title="Trending Now" eyebrow="Popular right now" section={trendingNow} tone="trending" />
+            <HomepageProductSection title="Top Deals" eyebrow="Special selections" section={topDeals} tone="deals" />
+            <HomepageProductSection title="Best Seller" eyebrow="Customer favourites" section={bestSellers} tone="bestsellers" />
+            <HomepageProductSection title="Just For You" eyebrow="Picked for your space" section={justForYou} tone="personal" />
 
             <EasyTimeFamilySection availableCategories={categories} />
             <EasyTimeTrustSection />

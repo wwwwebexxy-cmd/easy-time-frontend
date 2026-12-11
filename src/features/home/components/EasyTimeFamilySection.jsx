@@ -11,12 +11,11 @@ function EasyTimeFamilySection({ availableCategories = [] }) {
                 <p>A growing family of interior brands working together for homes, offices and commercial spaces across the UAE.</p>
             </div>
             <div className="easytime-family-grid">
-                {INTERIOR_PARTNERS.map((partner, index) => {
+                {INTERIOR_PARTNERS.map((partner) => {
                     const category = SHOP_CATEGORIES.find((item) => item.slug === partner.category);
                     return (
                         <Link to={getShopCategoryHref(category, availableCategories)} className="easytime-family-card" key={partner.name}>
                             <span className="easytime-family-mark" aria-hidden="true">✦</span>
-                            <span className="easytime-family-number">0{index + 1}</span>
                             <strong>{partner.name}</strong>
                             <span className="easytime-family-link">Explore <FiArrowUpRight aria-hidden="true" /></span>
                         </Link>

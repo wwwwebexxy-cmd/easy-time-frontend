@@ -1,5 +1,5 @@
 import "./../Footer.css";
-import footerLogo from "../assets/easytime/easy-time-wordmark.png";
+import footerLogo from "../assets/easytime/easy-time-wordmark-ivory.png";
 import { Link } from "react-router-dom";
 import { FaEnvelope, FaFacebookF, FaInstagram, FaMapMarkerAlt, FaPhoneAlt, FaWhatsapp } from "react-icons/fa";
 import { CONTACT_ADDRESS, CONTACT_EMAIL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_NUMBER, FACEBOOK_URL, INSTAGRAM_URL, MAP_URL, WHATSAPP_DISPLAY_NUMBER, WHATSAPP_NUMBER } from "../config/contact";
