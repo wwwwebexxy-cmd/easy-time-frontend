@@ -1,12 +1,13 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
-import { FiChevronLeft, FiChevronRight, FiImage } from "react-icons/fi";
+import { FiImage } from "react-icons/fi";
 import DirhamAmount from "../../../components/DirhamAmount";
 import { getImageUrl } from "../../../utils/imageUrl";
 import { getProductDetailsPath } from "../../../utils/productUrl";
 import { getHomepageProductPricing } from "../utils/productPricing";
 
 const MAX_PRODUCTS_PER_SECTION = 16;
+const MAX_TRENDING_PRODUCTS = 30;
 
 function getSectionProducts(section) {
     if (Array.isArray(section)) return section;
@@ -27,33 +28,36 @@ function uniqueProducts(products) {
 
 function HomepageProductSection({ id, title, eyebrow, subtitle, section, viewAllTo = "/shop", showNewBadge = false, tone = "default" }) {
     const allProducts = uniqueProducts(getSectionProducts(section));
-    const products = allProducts.slice(0, MAX_PRODUCTS_PER_SECTION);
     const isTrending = tone === "trending";
+    const products = allProducts.slice(0, isTrending ? MAX_TRENDING_PRODUCTS : MAX_PRODUCTS_PER_SECTION);
     const railRef = useRef(null);
-    const [scrollState, setScrollState] = useState({ back: false, forward: false });
+    const directionRef = useRef(1);
 
     useEffect(() => {
         if (!isTrending || !railRef.current) return undefined;
         const rail = railRef.current;
-        const update = () => setScrollState({
-            back: rail.scrollLeft > 2,
-            forward: rail.scrollLeft + rail.clientWidth < rail.scrollWidth - 2,
-        });
-        update();
-        rail.addEventListener("scroll", update, { passive: true });
-        const observer = new ResizeObserver(update);
-        observer.observe(rail);
+        let animationFrame = 0;
+        let previousFrame = 0;
+        const move = (timestamp) => {
+            if (document.visibilityState === "hidden") {
+                previousFrame = 0;
+            } else {
+                const elapsed = previousFrame ? Math.min(timestamp - previousFrame, 40) : 0;
+                previousFrame = timestamp;
+                const maxScroll = rail.scrollWidth - rail.clientWidth;
+                if (maxScroll > 1) {
+                    if (directionRef.current > 0 && rail.scrollLeft >= maxScroll - 1) directionRef.current = -1;
+                    else if (directionRef.current < 0 && rail.scrollLeft <= 1) directionRef.current = 1;
+                    rail.scrollLeft = Math.max(0, Math.min(maxScroll, rail.scrollLeft + directionRef.current * 28 * elapsed / 1000));
+                }
+            }
+            animationFrame = window.requestAnimationFrame(move);
+        };
+        animationFrame = window.requestAnimationFrame(move);
         return () => {
-            rail.removeEventListener("scroll", update);
-            observer.disconnect();
+            window.cancelAnimationFrame(animationFrame);
         };
     }, [isTrending, products.length]);
-
-    const scrollRail = (direction) => {
-        const rail = railRef.current;
-        if (!rail) return;
-        rail.scrollBy({ left: direction * Math.max(rail.clientWidth * .75, 260), behavior: "smooth" });
-    };
 
     if (!products.length) return null;
 
@@ -66,10 +70,6 @@ function HomepageProductSection({ id, title, eyebrow, subtitle, section, viewAll
                     {subtitle && <p>{subtitle}</p>}
                 </div>
                 <div className="easytime-section-actions">
-                    {isTrending && <div className="easytime-rail-controls" aria-label="Scroll Trending Now products">
-                        <button type="button" aria-label="Scroll Trending Now left" disabled={!scrollState.back} onClick={() => scrollRail(-1)}><FiChevronLeft aria-hidden="true" /></button>
-                        <button type="button" aria-label="Scroll Trending Now right" disabled={!scrollState.forward} onClick={() => scrollRail(1)}><FiChevronRight aria-hidden="true" /></button>
-                    </div>}
                     <Link to={viewAllTo} className="easytime-text-link">View all <span aria-hidden="true">→</span></Link>
                 </div>
             </header>

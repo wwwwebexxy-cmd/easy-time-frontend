@@ -246,54 +246,33 @@
     gap: 17px;
 }
 
-.easytime-section-actions,
-.easytime-rail-controls {
+.easytime-section-actions {
     display: flex;
     align-items: center;
     gap: 10px;
 }
 
-.easytime-rail-controls button {
-    display: grid;
-    width: 34px;
-    height: 34px;
-    place-items: center;
-    border: 1px solid var(--easy-time-line);
-    border-radius: 50%;
-    background: #FFFCF8;
-    color: var(--easy-time-copper-deep);
-    cursor: pointer;
-}
-
-.easytime-rail-controls button:hover:not(:disabled) { border-color: var(--easy-time-copper); background: var(--easy-time-sand); }
-.easytime-rail-controls button:disabled { opacity: .35; cursor: default; }
-.easytime-rail-controls button:focus-visible,
 .easytime-trending-rail:focus-visible { outline: 2px solid var(--easy-time-copper); outline-offset: 3px; }
 
 .easytime-product-section--trending .easytime-trending-rail {
     grid-template-columns: none;
-    grid-template-rows: repeat(2, minmax(0, auto));
+    grid-template-rows: auto;
     grid-auto-flow: column;
     grid-auto-columns: clamp(290px, 27vw, 375px);
     gap: 18px;
     overflow-x: auto;
     overflow-y: hidden;
     overscroll-behavior-x: contain;
-    scroll-behavior: smooth;
-    scroll-snap-type: x proximity;
-    scrollbar-width: thin;
-    scrollbar-color: var(--easy-time-copper) transparent;
+    scroll-behavior: auto;
+    scrollbar-width: none;
     padding: 4px 4px 14px;
     -webkit-overflow-scrolling: touch;
 }
 
+.easytime-product-section--trending .easytime-trending-rail::-webkit-scrollbar { display: none; }
+
 .easytime-product-section--trending .easytime-product-card {
     border-radius: 22px;
-    scroll-snap-align: start;
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .easytime-product-section--trending .easytime-trending-rail { scroll-behavior: auto; }
 }
 
 .easytime-category-card {
@@ -440,15 +419,41 @@
 .easytime-family-intro p { max-width: 410px; color: var(--easy-time-earth); }
 
 .easytime-family-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
     min-width: 0;
 }
 
-.easytime-family-logos {
+.easytime-family-logo-card {
+    position: relative;
     display: block;
     width: 100%;
-    max-height: 560px;
-    object-fit: contain;
+    aspect-ratio: 1.44 / 1;
+    border: 1px solid rgba(123, 53, 21, .12);
+    border-radius: 16px;
+    background-image: var(--easytime-family-image);
+    background-size: 200% 200%;
+    background-repeat: no-repeat;
+    box-shadow: 0 5px 15px rgba(59, 33, 21, .08);
+    transition: transform .35s ease-in-out, box-shadow .35s ease-in-out, border-color .35s ease-in-out;
 }
+
+.easytime-family-logo-card--top-left { background-position: 0 0; }
+.easytime-family-logo-card--top-right { background-position: 100% 0; }
+.easytime-family-logo-card--bottom-left { background-position: 0 100%; }
+.easytime-family-logo-card--bottom-right { background-position: 100% 100%; }
+
+.easytime-family-logo-card:hover,
+.easytime-family-logo-card:focus-visible {
+    z-index: 1;
+    transform: translateY(-5px) scale(1.025);
+    border-color: var(--easy-time-copper);
+    box-shadow: 0 14px 25px rgba(59, 33, 21, .2);
+}
+
+.easytime-family-logo-card:focus-visible { outline: 2px solid var(--easy-time-copper); outline-offset: 3px; }
+.easytime-family-logo-card:active { transform: translateY(-1px) scale(.99); }
 
 .easytime-family-card {
     position: relative;
@@ -473,8 +478,41 @@
 }
 
 .easytime-trust-copy { margin-bottom: 24px; text-align: center; }
-.easytime-client-list { display: flex; justify-content: center; min-width: 0; }
-.easytime-client-list img { display: block; width: min(100%, 1200px); height: auto; object-fit: contain; }
+.easytime-client-list {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 14px;
+    min-width: 0;
+}
+
+.easytime-client-logo {
+    width: 100%;
+    aspect-ratio: 1.7 / 1;
+    border: 1px solid var(--easy-time-line);
+    border-radius: 14px;
+    padding: 0;
+    background-color: #fff;
+    background-image: var(--easytime-client-image);
+    background-size: 500% 400%;
+    background-position: var(--easytime-client-x) var(--easytime-client-y);
+    background-repeat: no-repeat;
+    box-shadow: 0 4px 12px rgba(59, 33, 21, .07);
+    cursor: pointer;
+    transition: transform .32s ease-in-out, border-color .32s ease-in-out, box-shadow .32s ease-in-out;
+}
+
+.easytime-client-logo:hover,
+.easytime-client-logo:focus-visible,
+.easytime-client-logo[aria-pressed="true"] {
+    position: relative;
+    z-index: 1;
+    transform: translateY(-4px) scale(1.025);
+    border-color: var(--easy-time-copper);
+    box-shadow: 0 13px 23px rgba(59, 33, 21, .17);
+}
+
+.easytime-client-logo:focus-visible { outline: 2px solid var(--easy-time-copper); outline-offset: 3px; }
+.easytime-client-logo:active { transform: translateY(-1px) scale(.99); }
 .easytime-client-name {
     display: grid;
     min-height: 66px;
@@ -489,13 +527,185 @@
     text-align: center;
 }
 
+.easytime-service-feature {
+    position: relative;
+    overflow: hidden;
+    padding: clamp(60px, 7vw, 104px) 32px;
+    background:
+        radial-gradient(ellipse at 92% 20%, rgba(200, 144, 60, .11), transparent 32%),
+        linear-gradient(135deg, #fffaf4 0%, var(--easy-time-ivory) 52%, #f5eadc 100%);
+    color: var(--easy-time-espresso);
+    isolation: isolate;
+}
+
+.easytime-service-feature::before {
+    position: absolute;
+    z-index: -1;
+    top: 0;
+    right: -150px;
+    width: 440px;
+    aspect-ratio: 1;
+    border: 1px solid rgba(166, 79, 28, .12);
+    border-radius: 50%;
+    box-shadow: 0 0 0 22px rgba(166, 79, 28, .025), 0 0 0 46px rgba(166, 79, 28, .02);
+    content: "";
+}
+
+.easytime-service-feature__inner {
+    display: grid;
+    grid-template-columns: minmax(0, .92fr) minmax(0, 1.08fr);
+    align-items: center;
+    gap: clamp(42px, 7vw, 108px);
+    width: min(1320px, 100%);
+    margin-inline: auto;
+}
+
+.easytime-service-feature__copy { max-width: 560px; }
+
+.easytime-service-feature__copy h2 {
+    margin: 14px 0 18px;
+    color: var(--easy-time-espresso);
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(2.35rem, 4.15vw, 4.35rem);
+    font-weight: 600;
+    letter-spacing: -.04em;
+    line-height: 1.05;
+}
+
+.easytime-service-feature__copy h2 em { color: var(--easy-time-copper); font-weight: 500; }
+
+.easytime-service-feature__intro {
+    max-width: 490px;
+    margin: 0;
+    color: var(--easy-time-earth);
+    font-size: 1rem;
+    line-height: 1.85;
+}
+
+.easytime-service-feature__list {
+    display: grid;
+    gap: 0;
+    margin: 26px 0 28px;
+    padding: 0;
+    list-style: none;
+}
+
+.easytime-service-feature__list li {
+    display: grid;
+    grid-template-columns: 30px 1fr;
+    gap: 12px;
+    padding: 14px 0;
+    border-top: 1px solid rgba(109, 80, 64, .16);
+}
+
+.easytime-service-feature__list li:last-child { border-bottom: 1px solid rgba(109, 80, 64, .16); }
+.easytime-service-feature__mark { padding-top: 1px; color: var(--easy-time-copper); font-size: 1rem; }
+.easytime-service-feature__list strong { display: block; color: var(--easy-time-espresso); font-size: .92rem; }
+.easytime-service-feature__list small { display: block; margin-top: 3px; color: var(--easy-time-earth); font-size: .81rem; line-height: 1.55; }
+.easytime-service-feature__cta { min-width: 174px; }
+.easytime-service-feature__cta svg { font-size: .72rem; transition: transform .2s ease; }
+.easytime-service-feature__cta:hover svg { transform: translateX(3px); }
+
+.easytime-service-feature__visual {
+    position: relative;
+    min-height: 550px;
+    isolation: isolate;
+}
+
+.easytime-service-feature__ornament {
+    position: absolute;
+    z-index: -1;
+    inset: 10% 2% 5% 14%;
+    border: 1px solid rgba(166, 79, 28, .3);
+    border-radius: 48% 48% 10px 10px;
+    background: url("../../assets/easytime/arabesque-lattice.svg") center / 86px 86px repeat, rgba(243, 231, 216, .58);
+}
+
+.easytime-service-feature__image {
+    position: absolute;
+    overflow: hidden;
+    margin: 0;
+    border: 7px solid rgba(255, 250, 244, .96);
+    box-shadow: 0 24px 58px rgba(59, 33, 21, .2);
+    background: var(--easy-time-sand);
+}
+
+.easytime-service-feature__image img { display: block; width: 100%; height: 100%; object-fit: cover; }
+
+.easytime-service-feature__image--main {
+    top: 0;
+    right: 4%;
+    width: min(72%, 430px);
+    height: min(520px, 95%);
+    border-radius: 230px 230px 10px 10px;
+}
+
+.easytime-service-feature__image--main img { object-position: 54% center; }
+
+.easytime-service-feature__image--main figcaption {
+    position: absolute;
+    right: 12px;
+    bottom: 12px;
+    left: 12px;
+    padding: 11px 14px;
+    border: 1px solid rgba(255, 255, 255, .35);
+    border-radius: 3px;
+    background: rgba(48, 29, 20, .72);
+    color: #fffaf4;
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: .95rem;
+    text-align: center;
+    backdrop-filter: blur(8px);
+}
+
+.easytime-service-feature__image--overlap {
+    bottom: 0;
+    left: 0;
+    width: 46%;
+    height: 286px;
+    border-radius: 170px 170px 8px 8px;
+}
+
+.easytime-service-feature__image--overlap img { object-position: 50% center; }
+
+.easytime-service-feature__seal {
+    position: absolute;
+    right: 0;
+    bottom: 9%;
+    display: grid;
+    width: 112px;
+    aspect-ratio: 1;
+    align-content: center;
+    justify-items: center;
+    border: 1px solid rgba(200, 144, 60, .74);
+    border-radius: 50%;
+    background: var(--easy-time-espresso);
+    box-shadow: 0 0 0 6px rgba(252, 247, 240, .72);
+    color: #fffaf4;
+    text-align: center;
+}
+
+.easytime-service-feature__seal span { font-family: 'Playfair Display', Georgia, serif; font-size: 1rem; }
+.easytime-service-feature__seal small { margin-top: 3px; color: #e4b984; font-size: .57rem; letter-spacing: .08em; text-transform: uppercase; }
+
 @media (max-width: 1200px) {
     .easytime-category-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .easytime-client-list { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .easytime-family { grid-template-columns: 1fr; gap: 28px; }
     .easytime-trust { display: block; }
 }
 
 @media (max-width: 700px) {
+    .easytime-service-feature { padding: 54px 20px 58px; }
+    .easytime-service-feature__inner { grid-template-columns: 1fr; gap: 36px; }
+    .easytime-service-feature__copy { max-width: 620px; }
+    .easytime-service-feature__copy h2 { max-width: 540px; font-size: clamp(2.35rem, 9vw, 3.5rem); }
+    .easytime-service-feature__intro { font-size: .92rem; }
+    .easytime-service-feature__list { margin-block: 20px 24px; }
+    .easytime-service-feature__visual { width: min(100%, 540px); min-height: 500px; margin-inline: auto; }
+    .easytime-service-feature__image--main { width: 72%; height: 92%; }
+    .easytime-service-feature__image--overlap { width: 47%; height: 250px; }
+    .easytime-service-feature__seal { right: 1%; width: 96px; }
     .easytime-product-section--trending .easytime-trending-rail { grid-auto-columns: min(78vw, 330px); gap: 12px; }
     .easytime-section { width: min(100% - 32px, 600px); padding-block: 48px; }
     .easytime-hero { min-height: 590px; padding: 116px 22px 112px; }
@@ -522,11 +732,17 @@
     .easytime-family-grid { gap: 8px; }
     .easytime-family-card { min-height: 138px; padding: 12px; }
     .easytime-family-card strong { font-size: 1rem; }
-    .easytime-client-list img { width: 100%; }
+    .easytime-client-list { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; }
     .easytime-client-name { min-height: 56px; font-size: .86rem; }
 }
 
 @media (max-width: 380px) {
+    .easytime-service-feature { padding-inline: 16px; }
+    .easytime-service-feature__visual { min-height: 410px; }
+    .easytime-service-feature__image--overlap { height: 210px; }
+    .easytime-service-feature__seal { width: 82px; }
+    .easytime-service-feature__seal span { font-size: .82rem; }
+    .easytime-service-feature__seal small { font-size: .48rem; }
     .easytime-hero { min-height: 620px; padding-inline: 16px; }
     .easytime-category-grid { gap: 7px; }
     .easytime-category-copy { padding-inline: 7px; }

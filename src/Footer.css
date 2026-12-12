@@ -31,8 +31,11 @@
 }
 .footer.easytime-footer .easytime-footer-brand > p { margin: 15px 0 19px; color: rgba(255, 252, 248, .82); font-size: .86rem; }
 .easytime-footer-socials { display: flex; gap: 9px; }
-.easytime-footer-socials a { display: grid; width: 35px; height: 35px; place-items: center; border: 1px solid rgba(255, 255, 255, .25); color: #E4B984; transition: background .2s ease, color .2s ease; }
-.easytime-footer-socials a:hover { background: #E4B984; color: var(--easy-time-espresso); }
+.easytime-footer-socials a { display: grid; width: 35px; height: 35px; place-items: center; border: 1px solid rgba(255, 255, 255, .25); transition: background .2s ease, color .2s ease, border-color .2s ease; }
+.easytime-footer-socials .easytime-social-instagram { border-color: #C13584; color: #E4405F; }
+.easytime-footer-socials .easytime-social-facebook { border-color: #1877F2; color: #1877F2; }
+.easytime-footer-socials .easytime-social-instagram:hover { border-color: #C13584; background: linear-gradient(45deg, #FCAF45, #DD2A7B 52%, #8134AF); color: #fff; }
+.easytime-footer-socials .easytime-social-facebook:hover { border-color: #1877F2; background: #1877F2; color: #fff; }
 
 .easytime-footer-contact li svg { flex: 0 0 14px; margin-top: 3px; }
 .easytime-footer .copyright { padding: 16px 24px; border-top: 1px solid rgba(255, 255, 255, .22); color: rgba(255, 252, 248, .82); font-size: .72rem; text-align: center; }

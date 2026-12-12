@@ -18,8 +18,8 @@ function Footer() {
                     <Link to="/" aria-label="Easy Time Curtains & Blinds home" className="easytime-footer-logo-link"><img src={footerLogo} alt="Easy Time Curtains & Blinds" className="footer-logo" /></Link>
                     <p>Made to measure. Made for your home.</p>
                     <div className="easytime-footer-socials">
-                        <a href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="Instagram"><FaInstagram /></a>
-                        <a href={FACEBOOK_URL} target="_blank" rel="noopener noreferrer" aria-label="Facebook"><FaFacebookF /></a>
+                        <a className="easytime-social-instagram" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="Instagram"><FaInstagram /></a>
+                        <a className="easytime-social-facebook" href={FACEBOOK_URL} target="_blank" rel="noopener noreferrer" aria-label="Facebook"><FaFacebookF /></a>
                     </div>
                 </div>
 

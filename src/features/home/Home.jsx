@@ -6,6 +6,7 @@ import EasyTimeHero from "./components/EasyTimeHero";
 import EasyTimeCategorySection from "./components/EasyTimeCategorySection";
 import EasyTimeFamilySection from "./components/EasyTimeFamilySection";
 import EasyTimeTrustSection from "./components/EasyTimeTrustSection";
+import EasyTimeServiceFeature from "./components/EasyTimeServiceFeature";
 import HomepageProductSection from "./components/HomepageProductSection";
 import Homepage_Query from "./queries/Homepage_Query";
 import ContactUs from "../../components/Contact";
@@ -56,9 +57,10 @@ function Home() {
             <HomepageProductSection title="Best Seller" eyebrow="Customer favourites" section={bestSellers} tone="bestsellers" />
             <HomepageProductSection title="Just For You" eyebrow="Picked for your space" section={justForYou} tone="personal" />
 
-            <EasyTimeFamilySection />
+            <EasyTimeFamilySection availableCategories={categories} />
             <EasyTimeTrustSection />
             <HomepageProductSection title="Recently viewed" eyebrow="Pick up where you left off" section={recentlyViewed} tone="recent" />
+            <EasyTimeServiceFeature />
             <ContactUs />
         </main>
     );
