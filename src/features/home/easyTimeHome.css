@@ -38,7 +38,8 @@
     position: absolute;
     z-index: 2;
     inset: 0;
-    background-image: repeating-linear-gradient(45deg, rgba(228, 185, 132, .11) 0 1px, transparent 1px 38px), repeating-linear-gradient(-45deg, rgba(228, 185, 132, .08) 0 1px, transparent 1px 38px);
+    background-image: url("../../assets/easytime/arabesque-lattice.svg");
+    background-size: 96px 96px;
     content: "";
     mask-image: linear-gradient(90deg, #000 0%, transparent 70%);
     pointer-events: none;
@@ -56,7 +57,7 @@
 .easytime-hero-slide {
     opacity: 0;
     visibility: hidden;
-    transition: opacity .8s ease, visibility .8s ease;
+    transition: opacity .6s ease, visibility .6s ease;
 }
 
 .easytime-hero-slide.is-active { opacity: 1; visibility: visible; }
@@ -278,6 +279,16 @@
     height: 100%;
     object-fit: cover;
     transition: transform .45s ease;
+}
+
+.easytime-category-card.has-image .easytime-category-visual::after {
+    position: absolute;
+    inset: 0;
+    background: url("../../assets/easytime/arabesque-lattice.svg") repeat;
+    background-size: 96px 96px;
+    opacity: .24;
+    pointer-events: none;
+    content: "";
 }
 
 .easytime-category-card:hover .easytime-category-visual img { transform: scale(1.045); }

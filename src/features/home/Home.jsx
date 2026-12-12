@@ -1,3 +1,5 @@
+import { useEffect } from "react";
+import { useLocation } from "react-router-dom";
 import "./Home.css";
 import "./easyTimeHome.css";
 import EasyTimeHero from "./components/EasyTimeHero";
@@ -17,6 +19,14 @@ const asArray = (value) => {
 
 function Home() {
     const { data: homepageData = {} } = Homepage_Query();
+    const { hash } = useLocation();
+    const homepageReady = Array.isArray(homepageData.categories);
+
+    useEffect(() => {
+        if (hash === "#contact" && homepageReady) {
+            document.getElementById("contact")?.scrollIntoView({ behavior: "auto", block: "start" });
+        }
+    }, [hash, homepageReady]);
 
     const categories = asArray(homepageData.categories);
     const heroBanners = asArray(homepageData.hero_banners);

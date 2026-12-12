@@ -1,12 +1,15 @@
 import "./../Footer.css";
-import footerLogo from "../assets/easytime/easy-time-wordmark-ivory.png";
+import footerLogo from "../assets/easytime/easy-time-wordmark-transparent.png";
 import { Link } from "react-router-dom";
 import { FaEnvelope, FaFacebookF, FaInstagram, FaMapMarkerAlt, FaPhoneAlt, FaWhatsapp } from "react-icons/fa";
 import { CONTACT_ADDRESS, CONTACT_EMAIL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_NUMBER, FACEBOOK_URL, INSTAGRAM_URL, MAP_URL, WHATSAPP_DISPLAY_NUMBER, WHATSAPP_NUMBER } from "../config/contact";
 import { SHOP_CATEGORIES, getShopCategoryHref } from "../config/easyTime";
+import ShopBy_categoryQuery from "../features/shop_by_category/queries/ShopBy_categoryQuery";
 
 function Footer() {
     const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hello Easy Time Curtains & Blinds, I would like to know more.")}`;
+    const { data: rawCategories } = ShopBy_categoryQuery();
+    const categories = Array.isArray(rawCategories) ? rawCategories : [];
 
     return (
         <footer className="footer easytime-footer">
@@ -27,13 +30,13 @@ function Footer() {
                         <li><Link to="/shop">Shop all</Link></li>
                         <li><Link to="/shop?sort=new">New arrivals</Link></li>
                         <li><Link to="/about">About Easy Time</Link></li>
-                        <li><Link to="/contact">Contact</Link></li>
+                        <li><Link to="/#contact">Contact</Link></li>
                     </ul>
                 </div>
 
                 <div className="footer-column">
                     <h3>Collections</h3>
-                    <ul>{SHOP_CATEGORIES.map((category) => <li key={category.slug}><Link to={getShopCategoryHref(category)}>{category.name}</Link></li>)}</ul>
+                    <ul>{SHOP_CATEGORIES.map((category) => <li key={category.slug}><Link to={getShopCategoryHref(category, categories)}>{category.name}</Link></li>)}</ul>
                 </div>
 
                 <div className="footer-column contact easytime-footer-contact">

@@ -21,7 +21,7 @@ function EasyTimeHero({ banners = [] }) {
         if (slides.length < 2 || isPaused) return undefined;
         const timer = window.setInterval(() => {
             setCurrentIndex((index) => (index + 1) % slides.length);
-        }, 6500);
+        }, 2000);
         return () => window.clearInterval(timer);
     }, [isPaused, slides.length]);
 

@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import "./../Navbar.css";
-import { useLocation, NavLink, useNavigate } from "react-router-dom";
+import { Link, useLocation, NavLink, useNavigate } from "react-router-dom";
 
 import { FaShoppingBag, FaAngleDown, FaAngleUp, FaAngleRight } from "react-icons/fa";
 import { LuSearch } from "react-icons/lu";
@@ -82,7 +82,7 @@ const cartLength = cart.total_items ?? 0;
         { name: "New Arrivals", path: "/shop?sort=new" },
         { name: "Offers", path: "/shop?offer=true", offer: offerActive },
         { name: "About", path: "/about" },
-        { name: "Contact", path: "/contact" },
+        { name: "Contact", path: "/#contact" },
     ];
 
     const [menuOpen, setMenuOpen] = useState(false);
@@ -237,13 +237,16 @@ const cartLength = cart.total_items ?? 0;
 
                                     ) : (
                                         <li key={item.name}>
-                                            <NavLink
+                                            <Link
                                                 to={item.path}
-                                                className={`nav_link ${location.pathname + location.search === item.path ? "nav_link active" : "nav_link"
-                                                    }`}
+                                                className={`nav_link ${item.name === "Contact"
+                                                    ? location.pathname === "/" && location.hash === "#contact" ? "active" : ""
+                                                    : item.name === "Home"
+                                                        ? location.pathname === "/" && location.hash !== "#contact" ? "active" : ""
+                                                        : location.pathname + location.search === item.path ? "active" : ""}`}
                                             >
                                                 {item.name}
-                                            </NavLink>
+                                            </Link>
                                         </li>
 
                                     )
@@ -341,7 +344,7 @@ const cartLength = cart.total_items ?? 0;
                     <button type="button" className="mobile-close-button" onClick={() => setMenuOpen(false)} aria-label="Close navigation menu"><IoClose size={25} /></button>
                 </div>
                 <ul>
-                    <li><NavLink to="/" end className="mobile-menu-link" onClick={closeMenu}><span>Home</span><FaAngleRight aria-hidden="true" /></NavLink></li>
+                    <li><Link to="/" className={`mobile-menu-link ${location.pathname === "/" && location.hash !== "#contact" ? "active" : ""}`} onClick={closeMenu}><span>Home</span><FaAngleRight aria-hidden="true" /></Link></li>
                     <li><NavLink to="/shop" className="mobile-menu-link" onClick={closeMenu}><span>Collections</span><FaAngleRight aria-hidden="true" /></NavLink></li>
                     <li>
                         <button type="button" className="mobile-category-toggle" onClick={() => setCategoryOpen(!categoryOpen)} aria-expanded={categoryOpen}>
@@ -368,7 +371,7 @@ const cartLength = cart.total_items ?? 0;
                     <li><NavLink to="/shop?sort=new" className="mobile-menu-link" onClick={closeMenu}><span>New Arrivals</span><FaAngleRight aria-hidden="true" /></NavLink></li>
 
                     <li><NavLink to="/about" className="mobile-menu-link" onClick={closeMenu}><span>About Us</span><FaAngleRight aria-hidden="true" /></NavLink></li>
-                    <li><NavLink to="/contact" className="mobile-menu-link" onClick={closeMenu}><span>Contact Us</span><FaAngleRight aria-hidden="true" /></NavLink></li>
+                    <li><Link to="/#contact" className={`mobile-menu-link ${location.pathname === "/" && location.hash === "#contact" ? "active" : ""}`} onClick={closeMenu}><span>Contact Us</span><FaAngleRight aria-hidden="true" /></Link></li>
                 </ul>
             </div>
 

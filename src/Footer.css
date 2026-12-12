@@ -1,6 +1,7 @@
 .footer.easytime-footer {
     margin-top: 48px;
-    background: #3B2115;
+    background: linear-gradient(rgba(59, 33, 21, .88), rgba(59, 33, 21, .88)), url("./assets/easytime/arabesque-lattice.svg") repeat;
+    background-size: auto, 96px 96px;
     color: #FFF8EF;
     border-top: 1px solid #7B3515;
 }
@@ -21,14 +22,14 @@
 .easytime-footer .footer-column li a { color: #FFF8EF; overflow-wrap: anywhere; text-decoration: underline; text-decoration-color: rgba(255, 248, 239, .38); text-underline-offset: 4px; transition: color .18s ease, text-decoration-color .18s ease; }
 .easytime-footer .footer-column li a:hover { color: #E4B984; text-decoration-color: #E4B984; }
 
-.easytime-footer-logo-link { display: inline-flex; max-width: 100%; padding: 5px 7px; background: var(--easy-time-ivory); }
+.footer.easytime-footer .easytime-footer-logo-link { display: inline-flex; width: 205px; max-width: 100%; padding: 0; border: 0; background: transparent; }
 .easytime-footer-brand .footer-logo {
     display: block;
-    width: min(258px, 100%);
+    width: min(205px, 100%);
     height: auto;
-    mix-blend-mode: multiply;
+    filter: brightness(0) saturate(100%) invert(86%) sepia(21%) saturate(433%) hue-rotate(341deg) brightness(105%) contrast(96%);
 }
-.easytime-footer-brand > p { margin: 15px 0 19px; color: rgba(255, 252, 248, .74); font-size: .86rem; }
+.footer.easytime-footer .easytime-footer-brand > p { margin: 15px 0 19px; color: rgba(255, 252, 248, .82); font-size: .86rem; }
 .easytime-footer-socials { display: flex; gap: 9px; }
 .easytime-footer-socials a { display: grid; width: 35px; height: 35px; place-items: center; border: 1px solid rgba(255, 255, 255, .25); color: #E4B984; transition: background .2s ease, color .2s ease; }
 .easytime-footer-socials a:hover { background: #E4B984; color: var(--easy-time-espresso); }
