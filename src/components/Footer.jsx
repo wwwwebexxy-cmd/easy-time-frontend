@@ -1,5 +1,5 @@
 import "./../Footer.css";
-import footerLogo from "../assets/easytime/easy-time-wordmark-transparent.png";
+import navbarLogo from "../assets/easytime/easy-time-wordmark-transparent.png";
 import { Link } from "react-router-dom";
 import { FaEnvelope, FaFacebookF, FaInstagram, FaMapMarkerAlt, FaPhoneAlt, FaWhatsapp } from "react-icons/fa";
 import { CONTACT_ADDRESS, CONTACT_EMAIL, CONTACT_PHONE_DISPLAY, CONTACT_PHONE_NUMBER, FACEBOOK_URL, INSTAGRAM_URL, MAP_URL, WHATSAPP_DISPLAY_NUMBER, WHATSAPP_NUMBER } from "../config/contact";
@@ -15,7 +15,7 @@ function Footer() {
         <footer className="footer easytime-footer">
             <div className="footer-container">
                 <div className="footer-column brand easytime-footer-brand">
-                    <Link to="/" aria-label="Easy Time Curtains & Blinds home" className="easytime-footer-logo-link"><img src={footerLogo} alt="Easy Time Curtains & Blinds" className="footer-logo" /></Link>
+                    <Link to="/" aria-label="Easy Time Curtains & Blinds home" className="easytime-footer-logo-link"><img src={navbarLogo} alt="Easy Time Curtains & Blinds" className="footer-logo" /></Link>
                     <p>Made to measure. Made for your home.</p>
                     <div className="easytime-footer-socials">
                         <a className="easytime-social-instagram" href={INSTAGRAM_URL} target="_blank" rel="noopener noreferrer" aria-label="Instagram"><FaInstagram /></a>
