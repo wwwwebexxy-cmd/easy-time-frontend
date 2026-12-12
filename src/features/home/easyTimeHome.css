@@ -246,6 +246,56 @@
     gap: 17px;
 }
 
+.easytime-section-actions,
+.easytime-rail-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.easytime-rail-controls button {
+    display: grid;
+    width: 34px;
+    height: 34px;
+    place-items: center;
+    border: 1px solid var(--easy-time-line);
+    border-radius: 50%;
+    background: #FFFCF8;
+    color: var(--easy-time-copper-deep);
+    cursor: pointer;
+}
+
+.easytime-rail-controls button:hover:not(:disabled) { border-color: var(--easy-time-copper); background: var(--easy-time-sand); }
+.easytime-rail-controls button:disabled { opacity: .35; cursor: default; }
+.easytime-rail-controls button:focus-visible,
+.easytime-trending-rail:focus-visible { outline: 2px solid var(--easy-time-copper); outline-offset: 3px; }
+
+.easytime-product-section--trending .easytime-trending-rail {
+    grid-template-columns: none;
+    grid-template-rows: repeat(2, minmax(0, auto));
+    grid-auto-flow: column;
+    grid-auto-columns: clamp(290px, 27vw, 375px);
+    gap: 18px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    overscroll-behavior-x: contain;
+    scroll-behavior: smooth;
+    scroll-snap-type: x proximity;
+    scrollbar-width: thin;
+    scrollbar-color: var(--easy-time-copper) transparent;
+    padding: 4px 4px 14px;
+    -webkit-overflow-scrolling: touch;
+}
+
+.easytime-product-section--trending .easytime-product-card {
+    border-radius: 22px;
+    scroll-snap-align: start;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .easytime-product-section--trending .easytime-trending-rail { scroll-behavior: auto; }
+}
+
 .easytime-category-card {
     display: flex;
     min-width: 0;
@@ -446,6 +496,7 @@
 }
 
 @media (max-width: 700px) {
+    .easytime-product-section--trending .easytime-trending-rail { grid-auto-columns: min(78vw, 330px); gap: 12px; }
     .easytime-section { width: min(100% - 32px, 600px); padding-block: 48px; }
     .easytime-hero { min-height: 590px; padding: 116px 22px 112px; }
     .easytime-hero-media::before { opacity: .55; mask-image: none; }
