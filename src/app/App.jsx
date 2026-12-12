@@ -8,6 +8,7 @@ import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
 import Router from './Router';
 import ScrollToTop from '../components/ScrollToTop';
+import FloatingWhatsAppButton from '../components/FloatingWhatsAppButton';
 
 function App() {
 
@@ -51,6 +52,7 @@ function App() {
                 <Router />
             </div>
 
+            {!isAdminPage && <FloatingWhatsAppButton />}
             {!isAdminPage && <Footer />}
         </>
     );

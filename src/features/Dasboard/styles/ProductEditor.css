@@ -37,12 +37,15 @@
 .product-view-images { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 13px; }
 .product-view-images img { width: 82px; height: 64px; object-fit: cover; border-radius: 7px; border: 1px solid var(--admin-line); }
 .product-editor-page .admin-back-link { display: inline-flex; align-items: center; gap: 7px; padding: 10px 14px; margin: 0 0 18px; border: 1px solid var(--admin-line); border-radius: 8px; background: #fff; color: #62767d; font: 700 12px Inter, sans-serif; box-shadow: 0 2px 7px rgba(38, 64, 72, .05); transition: .2s ease; }
-.homepage-placement-field { grid-column: 1 / -1; display: grid; gap: 10px; margin: 0; padding: 14px; border: 1px solid var(--admin-line); border-radius: 9px; }
+.homepage-placement-field { grid-column: 1 / -1; display: grid; gap: 8px; margin: 0; padding: 14px; border: 1px solid var(--admin-line); border-radius: 9px; }
 .homepage-placement-field legend { padding: 0 5px; color: var(--admin-ink); font-size: 12px; font-weight: 800; }
 .homepage-placement-field p,
 .homepage-placement-field small { margin: 0; color: var(--admin-muted); font-size: 11px; line-height: 1.45; }
-.homepage-placement-field label { display: inline-flex; align-items: center; gap: 8px; color: var(--admin-ink); font-size: 13px; font-weight: 600; cursor: pointer; }
-.homepage-placement-field input[type="checkbox"] { width: 16px; height: 16px; accent-color: var(--admin-brand); }
+.homepage-placement-field label { display: inline-flex; align-items: center; gap: 9px; min-height: 38px; padding: 7px 10px; border: 1px solid var(--admin-line); border-radius: 7px; background: #fff; color: var(--admin-ink); font-size: 13px; font-weight: 600; cursor: pointer; transition: border-color .16s ease, background-color .16s ease; }
+.homepage-placement-field label:hover,
+.homepage-placement-field label:has(input:checked) { border-color: var(--admin-brand); background: color-mix(in srgb, var(--admin-brand) 7%, white); }
+.homepage-placement-field input[type="radio"] { flex: 0 0 auto; width: 16px; height: 16px; margin: 0; accent-color: var(--admin-brand); }
+.homepage-placement-field input[type="radio"]:focus-visible { outline: 2px solid var(--admin-brand); outline-offset: 3px; }
 .product-editor-page .admin-back-link:hover { border-color: #eaa34d; background: #F3E7D8; color: var(--admin-brand-dark); transform: translateX(-2px); }
 @media (max-width: 760px) { .product-view-toolbar { flex-direction: column; } .product-view-grid { grid-template-columns: 1fr; } }
 

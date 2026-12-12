@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { useQueryClient } from "@tanstack/react-query";
 import { useNavigate, useParams } from "react-router-dom";
 import { toast } from "sonner";
 import { FiArrowDown, FiArrowUp, FiChevronDown, FiImage, FiPlus, FiSave, FiTrash2, FiX } from "react-icons/fi";
@@ -43,6 +44,7 @@ function sortImages(images = []) { return [...images].sort((a, b) => Number(a.po
 export default function ProductEditor({ readOnly = false }) {
     const { id } = useParams();
     const navigate = useNavigate();
+    const queryClient = useQueryClient();
     const editing = Boolean(id);
     const [product, setProduct] = useState(emptyProduct);
     const [variants, setVariants] = useState([]);
@@ -214,6 +216,7 @@ export default function ProductEditor({ readOnly = false }) {
                 const refreshedImages = sortImages(rows((await listResource("product-images", { variant: variantId, page_size: 500 })).data));
                 setVariants((current) => current.map((item, currentIndex) => currentIndex === index ? { ...item, id: idOf(item) || variantId, images: refreshedImages, deletedImages: [] } : item));
             }
+            await queryClient.invalidateQueries({ queryKey: ["homepage"] });
             toast.success(editing ? "Product updated successfully" : "Product created successfully"); navigate(`/admin-dashboard/products/${productId}`, { replace: true });
         } catch (requestError) {
             const backendErrors = flattenApiErrors(requestError?.response?.data); const mappedErrors = { ...backendErrors };
@@ -293,11 +296,25 @@ function RelatedProductsSection({ mode, onModeChange, relatedProducts, search, o
 
 function EditorSection({ title, open, onToggle, children }) { return <section className="product-editor-section"><button type="button" className="product-section-heading" onClick={onToggle}><strong>{title}</strong><FiChevronDown className={open ? "section-open" : ""} /></button>{open && <div className="product-section-content">{children}</div>}</section>; }
 function HomepagePlacementField({ value, onChange }) {
-    const selected = Array.isArray(value) ? value : [];
-    const toggleSection = (section, checked) => onChange(
-        checked ? [...new Set([...selected, section])] : selected.filter((item) => item !== section),
+    const selected = Array.isArray(value) ? value[0] || "" : String(value || "").split(",")[0] || "";
+    const chooseSection = (section) => onChange(section ? [section] : []);
+    return (
+        <fieldset className="homepage-placement-field">
+            <legend>Homepage placement</legend>
+            <p>New Arrivals picks up recent products automatically. Choose one additional section for this product.</p>
+            <label>
+                <input type="radio" name="homepage-placement" value="" checked={!selected} onChange={() => chooseSection("")} />
+                New Arrivals only
+            </label>
+            {homepagePlacementOptions.map((option) => (
+                <label key={option.value}>
+                    <input type="radio" name="homepage-placement" value={option.value} checked={selected === option.value} onChange={() => chooseSection(option.value)} />
+                    {option.label}
+                </label>
+            ))}
+            <small>Trending Now and Just For You show only products assigned to that section.</small>
+        </fieldset>
     );
-    return <fieldset className="homepage-placement-field"><legend>Homepage placement</legend><p>Choose one or both sections. Leave both unchecked for automatic placement.</p>{homepagePlacementOptions.map((option) => <label key={option.value}><input type="checkbox" checked={selected.includes(option.value)} onChange={(event) => toggleSection(option.value, event.target.checked)} />{option.label}</label>)}<small>New Arrivals displays products added within the last 10 days.</small></fieldset>;
 }
 function TextField({ label, value, onChange, error, required, hint, suggestions = [] }) { const listId = suggestions.length ? `${label.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-suggestions` : undefined; return <label className={`product-field ${error ? "has-error" : ""}`}><span>{label}{required && " *"}</span><input value={value || ""} list={listId} autoComplete="off" onChange={(event) => onChange(event.target.value)} />{listId && <datalist id={listId}>{suggestions.map((suggestion) => <option key={suggestion} value={suggestion} />)}</datalist>}{hint && <small className="field-hint">{hint}</small>}{error && <small>{error}</small>}</label>; }
 function NumberField({ label, value, onChange, min, step = "0.01", error }) { return <label className={`product-field ${error ? "has-error" : ""}`}><span>{label}</span><input type="number" min={min} step={step} value={value ?? ""} onChange={(event) => onChange(event.target.value)} />{error && <small>{error}</small>}</label>; }
