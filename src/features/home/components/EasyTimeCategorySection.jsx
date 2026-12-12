@@ -10,11 +10,11 @@ function EasyTimeCategorySection({ availableCategories = [] }) {
         <section className="easytime-categories easytime-section" id="easytime-categories" aria-labelledby="easytime-categories-title">
             <header className="easytime-section-heading">
                 <div>
-                    <span className="easytime-eyebrow">A THOUGHTFUL START</span>
-                    <h2 id="easytime-categories-title">New Arrivals</h2>
-                    <p>From the first fabric choice to the finishing details, find what your space needs.</p>
+                    <span className="easytime-eyebrow">EXPLORE CATEGORIES</span>
+                    <h2 id="easytime-categories-title">Shop by Category</h2>
+                    <p>Find curtains, blinds, fabrics, furniture and more for your space.</p>
                 </div>
-                <Link to="/shop" className="easytime-text-link">Shop all collections <span aria-hidden="true">→</span></Link>
+                <Link to="/shop" className="easytime-text-link">Shop all products <span aria-hidden="true">→</span></Link>
             </header>
             <div className="easytime-category-grid">
                 {categories.map((category, index) => {
@@ -22,11 +22,11 @@ function EasyTimeCategorySection({ availableCategories = [] }) {
                     return (
                         <Link className={`easytime-category-card ${image ? "has-image" : "has-pattern"}`} to={`/shop?category=${encodeURIComponent(category.id)}`} key={category.id}>
                             <span className="easytime-category-visual">
-                                {image ? <img src={image} alt={`${category.name} collection`} loading={index > 2 ? "lazy" : "eager"} /> : <FiHome aria-hidden="true" />}
+                                {image ? <img src={image} alt={category.name} loading={index > 2 ? "lazy" : "eager"} /> : <FiHome aria-hidden="true" />}
                             </span>
                             <span className="easytime-category-copy">
                                 <strong>{category.name}</strong>
-                                <span className="easytime-category-cta">View collection <b aria-hidden="true">↗</b></span>
+                                <span className="easytime-category-cta">Shop category <b aria-hidden="true">↗</b></span>
                             </span>
                         </Link>
                     );

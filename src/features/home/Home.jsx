@@ -1,6 +1,7 @@
 import "./Home.css";
 import "./easyTimeHome.css";
 import EasyTimeHero from "./components/EasyTimeHero";
+import EasyTimeCategorySection from "./components/EasyTimeCategorySection";
 import EasyTimeFamilySection from "./components/EasyTimeFamilySection";
 import EasyTimeTrustSection from "./components/EasyTimeTrustSection";
 import HomepageProductSection from "./components/HomepageProductSection";
@@ -17,6 +18,7 @@ const asArray = (value) => {
 function Home() {
     const { data: homepageData = {} } = Homepage_Query();
 
+    const categories = asArray(homepageData.categories);
     const heroBanners = asArray(homepageData.hero_banners);
     const newArrivals = homepageData.new_arrivals;
     const trendingNow = homepageData.trending_now;
@@ -28,6 +30,7 @@ function Home() {
     return (
         <main className="homepage-discovery easytime-home">
             <EasyTimeHero banners={heroBanners} />
+            <EasyTimeCategorySection availableCategories={categories} />
             <HomepageProductSection
                 id="new-arrivals"
                 title="New Arrivals"
