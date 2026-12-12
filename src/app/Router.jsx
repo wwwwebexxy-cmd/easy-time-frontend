@@ -12,6 +12,7 @@ import Profile from '../features/Profile/page/Profile'
 import MyOrder from '../features/myOrders/page/My_orders'
 import PaymentSuccess from '../features/cart/page/PaymentSuccess'
 import ContactUs from '../components/Contact'
+import EasyTimeCurtainCollection from '../features/home/components/EasyTimeCurtainCollection'
 
 import Login from '../features/auth/page/Login'
 import AdminLogin from '../features/auth/page/AdminLogin'
@@ -154,7 +155,7 @@ function Router() {
                     path="/payment-success"
                     element={<PaymentSuccess />}
                 />
-                <Route path='contact' element={<ContactUs />} />
+                <Route path='contact' element={<><EasyTimeCurtainCollection /><ContactUs /></>} />
 
             </Routes>
 

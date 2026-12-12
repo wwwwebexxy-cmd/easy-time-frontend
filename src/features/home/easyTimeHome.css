@@ -328,18 +328,22 @@
     gap: clamp(32px, 6vw, 88px);
     width: 100%;
     padding-inline: max(32px, calc((100vw - 1320px) / 2));
-    background: var(--easy-time-espresso);
-    color: #fff;
+    background: var(--easy-time-ivory);
+    color: var(--easy-time-espresso);
 }
 
-.easytime-family .easytime-eyebrow { color: #E4B984; }
-.easytime-family h2 { color: #fff; }
-.easytime-family-intro p { max-width: 410px; color: rgba(255, 255, 255, .76); }
+.easytime-family h2 { color: var(--easy-time-espresso); }
+.easytime-family-intro p { max-width: 410px; color: var(--easy-time-earth); }
 
 .easytime-family-grid {
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 12px;
+    min-width: 0;
+}
+
+.easytime-family-logos {
+    display: block;
+    width: 100%;
+    max-height: 560px;
+    object-fit: contain;
 }
 
 .easytime-family-card {
@@ -361,14 +365,12 @@
 .easytime-family-link { display: inline-flex; align-items: center; gap: 7px; color: #E4B984; font-size: .75rem; font-weight: 700; }
 
 .easytime-trust {
-    display: grid;
-    grid-template-columns: minmax(240px, .75fr) minmax(0, 1.25fr);
-    align-items: center;
-    gap: 48px;
+    display: block;
 }
 
-.easytime-trust h2 em { font-style: normal; }
-.easytime-client-list { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.easytime-trust-copy { margin-bottom: 24px; text-align: center; }
+.easytime-client-list { display: flex; justify-content: center; min-width: 0; }
+.easytime-client-list img { display: block; width: min(100%, 1200px); height: auto; object-fit: contain; }
 .easytime-client-name {
     display: grid;
     min-height: 66px;
@@ -386,7 +388,7 @@
 @media (max-width: 1200px) {
     .easytime-category-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     .easytime-family { grid-template-columns: 1fr; gap: 28px; }
-    .easytime-trust { grid-template-columns: 1fr; gap: 24px; }
+    .easytime-trust { display: block; }
 }
 
 @media (max-width: 700px) {
@@ -411,7 +413,7 @@
     .easytime-family-grid { gap: 8px; }
     .easytime-family-card { min-height: 138px; padding: 12px; }
     .easytime-family-card strong { font-size: 1rem; }
-    .easytime-client-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .easytime-client-list img { width: 100%; }
     .easytime-client-name { min-height: 56px; font-size: .86rem; }
 }
 

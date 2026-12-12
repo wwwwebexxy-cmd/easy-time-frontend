@@ -1,26 +1,19 @@
-import { Link } from "react-router-dom";
-import { FiArrowUpRight } from "react-icons/fi";
-import { INTERIOR_PARTNERS, SHOP_CATEGORIES, getShopCategoryHref } from "../../../config/easyTime";
+import groupOfBrands from "../../../assets/easytime/group-of-brands.png";
 
-function EasyTimeFamilySection({ availableCategories = [] }) {
+function EasyTimeFamilySection() {
     return (
         <section className="easytime-family easytime-section" aria-labelledby="easytime-family-title">
             <div className="easytime-family-intro">
-                <span className="easytime-eyebrow">INTERIOR SOLUTIONS, TOGETHER</span>
-                <h2 id="easytime-family-title">Complete the picture.</h2>
-                <p>A growing family of interior brands working together for homes, offices and commercial spaces across the UAE.</p>
+                <h2 id="easytime-family-title">Our Group of Brands</h2>
+                <p>A growing family of brands that work together to deliver complete interior solutions for homes, offices and commercial spaces across the UAE.</p>
             </div>
             <div className="easytime-family-grid">
-                {INTERIOR_PARTNERS.map((partner) => {
-                    const category = SHOP_CATEGORIES.find((item) => item.slug === partner.category);
-                    return (
-                        <Link to={getShopCategoryHref(category, availableCategories)} className="easytime-family-card" key={partner.name}>
-                            <span className="easytime-family-mark" aria-hidden="true">✦</span>
-                            <strong>{partner.name}</strong>
-                            <span className="easytime-family-link">Explore <FiArrowUpRight aria-hidden="true" /></span>
-                        </Link>
-                    );
-                })}
+                <img
+                    className="easytime-family-logos"
+                    src={groupOfBrands}
+                    alt="SOOFA, Dubai Shades Blinds, Wall 90's, and Easy Time Curtains & Blinds logos"
+                    loading="lazy"
+                />
             </div>
         </section>
     );

@@ -46,7 +46,7 @@ function Home() {
             <HomepageProductSection title="Best Seller" eyebrow="Customer favourites" section={bestSellers} tone="bestsellers" />
             <HomepageProductSection title="Just For You" eyebrow="Picked for your space" section={justForYou} tone="personal" />
 
-            <EasyTimeFamilySection availableCategories={categories} />
+            <EasyTimeFamilySection />
             <EasyTimeTrustSection />
             <HomepageProductSection title="Recently viewed" eyebrow="Pick up where you left off" section={recentlyViewed} tone="recent" />
             <ContactUs />
