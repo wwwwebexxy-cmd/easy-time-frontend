@@ -748,3 +748,179 @@
     .easytime-category-copy { padding-inline: 7px; }
     .easytime-category-copy > strong { font-size: .88rem; }
 }
+
+.brand-showcase {
+    border: 1px solid rgba(166, 79, 28, .12);
+    border-radius: 12px;
+    background: linear-gradient(145deg, #fffdfa 0%, var(--easy-time-ivory) 58%, #f5eadc 100%);
+    padding-inline: 0;
+}
+
+.brand-showcase-header {
+    display: flex;
+    align-items: end;
+    justify-content: space-between;
+    gap: 24px;
+    margin-bottom: 26px;
+}
+
+.brand-showcase-eyebrow {
+    margin: 0;
+    color: var(--easy-time-copper);
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .16em;
+}
+
+.brand-showcase-header h2 {
+    margin: 8px 0;
+    color: var(--easy-time-espresso);
+    font-family: 'Playfair Display', Georgia, serif;
+    font-size: clamp(2rem, 3.1vw, 3rem);
+    font-weight: 600;
+    letter-spacing: -.035em;
+    line-height: 1.1;
+}
+
+.brand-showcase-copy {
+    max-width: 560px;
+    margin: 0;
+    color: var(--easy-time-earth);
+    font-size: .93rem;
+    line-height: 1.7;
+}
+
+.brand-showcase-count {
+    flex: 0 0 auto;
+    margin: 0 0 5px;
+    color: var(--easy-time-muted);
+    font-size: .78rem;
+}
+
+.brand-showcase-count strong { color: var(--easy-time-copper-deep); }
+
+.brand-showcase-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+
+.brand-showcase-grid.is-single { grid-template-columns: minmax(0, 1fr); justify-content: start; }
+
+.brand-showcase-card {
+    display: grid;
+    min-width: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 1px solid var(--easy-time-line);
+    border-radius: 9px;
+    background: rgba(255, 255, 255, .88);
+    color: var(--easy-time-espresso);
+    cursor: pointer;
+    text-align: left;
+    transition: border-color .22s ease, box-shadow .22s ease, transform .22s ease;
+}
+
+.brand-showcase-card:hover,
+.brand-showcase-card:focus-visible {
+    border-color: var(--easy-time-copper);
+    box-shadow: 0 16px 34px rgba(59, 33, 21, .13);
+    transform: translateY(-4px);
+}
+
+.brand-showcase-card:focus-visible { outline: 2px solid var(--easy-time-copper); outline-offset: 3px; }
+
+.brand-showcase-visual {
+    position: relative;
+    display: grid;
+    min-height: 185px;
+    overflow: hidden;
+    place-items: center;
+    border-bottom: 1px solid rgba(166, 79, 28, .1);
+    background:
+        url("../../assets/easytime/arabesque-lattice.svg") 12px 12px / 70px 70px repeat,
+        linear-gradient(135deg, #f8ecdc, #fffaf4 65%, #efe0cc);
+}
+
+.brand-showcase-orb {
+    position: absolute;
+    width: 142px;
+    aspect-ratio: 1;
+    border: 1px solid rgba(166, 79, 28, .2);
+    border-radius: 50%;
+    background: rgba(255, 252, 248, .8);
+    box-shadow: 0 0 0 10px rgba(166, 79, 28, .035), 0 0 0 22px rgba(166, 79, 28, .025);
+}
+
+.brand-showcase-visual img {
+    position: relative;
+    z-index: 1;
+    display: block;
+    width: min(66%, 180px);
+    height: 112px;
+    object-fit: contain;
+    mix-blend-mode: multiply;
+    transition: transform .28s ease;
+}
+
+.brand-showcase-card:hover .brand-showcase-visual img,
+.brand-showcase-card:focus-visible .brand-showcase-visual img { transform: scale(1.06); }
+
+.brand-showcase-product-count {
+    position: absolute;
+    right: 10px;
+    bottom: 10px;
+    z-index: 2;
+    padding: 6px 9px;
+    border: 1px solid rgba(255, 255, 255, .58);
+    border-radius: 99px;
+    background: rgba(59, 33, 21, .82);
+    color: #fffaf4;
+    font-size: .62rem;
+    font-weight: 600;
+}
+
+.brand-showcase-card-content { display: grid; grid-template-rows: auto auto 1fr auto; align-content: start; min-height: 172px; padding: 17px; }
+.brand-showcase-card-content > span:first-child { color: var(--easy-time-copper); font-size: .59rem; font-weight: 700; letter-spacing: .15em; }
+.brand-showcase-card-content h3 { margin: 8px 0 6px; color: var(--easy-time-espresso); font-family: 'Playfair Display', Georgia, serif; font-size: 1.13rem; font-weight: 600; line-height: 1.25; }
+.brand-showcase-card-content p { margin: 0; color: var(--easy-time-earth); font-size: .77rem; line-height: 1.55; }
+.brand-showcase-cta { display: flex; align-items: center; justify-content: space-between; gap: 10px; align-self: end; margin-top: 17px; color: var(--easy-time-copper-deep); font-size: .75rem; font-weight: 700; }
+.brand-showcase-cta b { font-size: 1rem; transition: transform .2s ease; }
+.brand-showcase-card:hover .brand-showcase-cta b,
+.brand-showcase-card:focus-visible .brand-showcase-cta b { transform: translateX(3px); }
+
+.brand-showcase-grid.is-single .brand-showcase-card {
+    grid-template-columns: minmax(240px, .8fr) minmax(0, 1.2fr);
+    grid-template-rows: minmax(230px, 1fr);
+    min-height: 230px;
+}
+
+.brand-showcase-grid.is-single .brand-showcase-visual { grid-column: 1; grid-row: 1; min-height: 230px; }
+.brand-showcase-grid.is-single .brand-showcase-card-content { grid-column: 2; grid-row: 1; min-height: 0; padding: 22px; }
+
+@media (max-width: 1200px) {
+    .brand-showcase-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+@media (max-width: 700px) {
+    .brand-showcase { width: min(100% - 32px, 600px); padding-block: 24px; padding-inline: 0; }
+    .brand-showcase-header { align-items: start; flex-direction: column; gap: 8px; margin-bottom: 19px; }
+    .brand-showcase-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+    .brand-showcase-grid.is-single { grid-template-columns: minmax(0, 1fr); }
+    .brand-showcase-grid.is-single .brand-showcase-card { grid-template-columns: minmax(0, 1fr); grid-template-rows: auto auto; min-height: 0; }
+    .brand-showcase-grid.is-single .brand-showcase-visual { grid-column: 1; grid-row: 1; min-height: 138px; }
+    .brand-showcase-grid.is-single .brand-showcase-card-content { grid-column: 1; grid-row: 2; min-height: 160px; padding: 12px; }
+    .brand-showcase-visual { min-height: 138px; }
+    .brand-showcase-orb { width: 104px; }
+    .brand-showcase-visual img { height: 88px; }
+    .brand-showcase-card-content { min-height: 160px; padding: 12px; }
+    .brand-showcase-card-content h3 { font-size: 1rem; }
+    .brand-showcase-card-content p { font-size: .72rem; }
+}
+
+@media (max-width: 380px) {
+    .brand-showcase { width: calc(100% - 24px); padding-inline: 0; }
+    .brand-showcase-grid { gap: 8px; }
+    .brand-showcase-card-content { padding: 10px; }
+    .brand-showcase-visual { min-height: 122px; }
+}

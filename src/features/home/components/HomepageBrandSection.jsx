@@ -11,7 +11,7 @@ function HomepageBrandSection({ brands }) {
     if (!visibleBrands.length) return null;
 
     return (
-        <section className="brand-showcase" aria-labelledby="homepage-shop-by-brand">
+        <section className="brand-showcase easytime-section" aria-labelledby="homepage-shop-by-brand">
             <header className="brand-showcase-header">
                 <div>
                     <p className="brand-showcase-eyebrow">DISCOVER YOUR NEXT FAVOURITE</p>

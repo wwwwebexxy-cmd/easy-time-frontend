@@ -7,6 +7,7 @@ import EasyTimeCategorySection from "./components/EasyTimeCategorySection";
 import EasyTimeFamilySection from "./components/EasyTimeFamilySection";
 import EasyTimeTrustSection from "./components/EasyTimeTrustSection";
 import EasyTimeServiceFeature from "./components/EasyTimeServiceFeature";
+import HomepageBrandSection from "./components/HomepageBrandSection";
 import HomepageProductSection from "./components/HomepageProductSection";
 import Homepage_Query from "./queries/Homepage_Query";
 import ContactUs from "../../components/Contact";
@@ -36,6 +37,7 @@ function Home() {
     const topDeals = homepageData.top_deals;
     const bestSellers = homepageData.best_sellers;
     const justForYou = homepageData.just_for_you;
+    const shopByBrand = asArray(homepageData.shop_by_brand);
     const recentlyViewed = homepageData.recently_viewed;
 
     return (
@@ -56,6 +58,7 @@ function Home() {
             <HomepageProductSection title="Top Deals" eyebrow="Special selections" section={topDeals} tone="deals" />
             <HomepageProductSection title="Best Seller" eyebrow="Customer favourites" section={bestSellers} tone="bestsellers" />
             <HomepageProductSection title="Just For You" eyebrow="Picked for your space" section={justForYou} tone="personal" />
+            <HomepageBrandSection brands={shopByBrand} />
 
             <EasyTimeFamilySection availableCategories={categories} />
             <EasyTimeTrustSection />
