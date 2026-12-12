@@ -1,10 +1,8 @@
 import "./Home.css";
 import "./easyTimeHome.css";
 import EasyTimeHero from "./components/EasyTimeHero";
-import EasyTimeCategorySection from "./components/EasyTimeCategorySection";
 import EasyTimeFamilySection from "./components/EasyTimeFamilySection";
 import EasyTimeTrustSection from "./components/EasyTimeTrustSection";
-import New_Arrival_Home from "./components/New_Arrival_Home";
 import HomepageProductSection from "./components/HomepageProductSection";
 import Homepage_Query from "./queries/Homepage_Query";
 import ContactUs from "../../components/Contact";
@@ -19,7 +17,6 @@ const asArray = (value) => {
 function Home() {
     const { data: homepageData = {} } = Homepage_Query();
 
-    const categories = asArray(homepageData.categories);
     const heroBanners = asArray(homepageData.hero_banners);
     const newArrivals = homepageData.new_arrivals;
     const trendingNow = homepageData.trending_now;
@@ -31,13 +28,13 @@ function Home() {
     return (
         <main className="homepage-discovery easytime-home">
             <EasyTimeHero banners={heroBanners} />
-            <EasyTimeCategorySection availableCategories={categories} />
-
-            <New_Arrival_Home
-                products={newArrivals === undefined ? undefined : asArray(newArrivals)}
-                totalCount={newArrivals?.count}
+            <HomepageProductSection
+                id="new-arrivals"
                 title="New Arrivals"
+                eyebrow="A THOUGHTFUL START"
                 subtitle="Fresh ideas for curtains, blinds and the finishing details."
+                section={newArrivals}
+                viewAllTo="/shop?sort=new"
                 showNewBadge
                 tone="new"
             />

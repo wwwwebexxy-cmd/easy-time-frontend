@@ -1,24 +1,14 @@
 import { useEffect, useMemo, useState } from "react";
 import { Link } from "react-router-dom";
-import { FaArrowRight, FaWhatsapp } from "react-icons/fa";
-import fallbackHeroImage from "../../../assets/easytime/hero-banner-01.png";
-import { WHATSAPP_NUMBER } from "../../../config/contact";
+import { FaArrowRight } from "react-icons/fa";
 import { getImageUrl } from "../../../utils/imageUrl";
-
-const DEFAULT_SLIDE = {
-    id: "easy-time-fallback",
-    subtitle: "CURTAINS, BLINDS & MORE",
-    title: "A softer light. A warmer home.",
-    description: "Made-to-measure curtains and blinds, thoughtfully selected fabrics, and careful installation for homes and spaces across the UAE.",
-    button_text: "Explore collections",
-};
 
 function EasyTimeHero({ banners = [] }) {
     const slides = useMemo(() => {
         const activeBanners = Array.isArray(banners)
             ? banners.filter((banner) => banner?.image && banner.is_active !== false)
             : [];
-        return activeBanners.length ? activeBanners.slice(0, 3) : [DEFAULT_SLIDE];
+        return activeBanners.slice(0, 3);
     }, [banners]);
     const [currentIndex, setCurrentIndex] = useState(0);
     const [isPaused, setIsPaused] = useState(false);
@@ -35,8 +25,9 @@ function EasyTimeHero({ banners = [] }) {
         return () => window.clearInterval(timer);
     }, [isPaused, slides.length]);
 
+    if (!slides.length) return null;
+
     const activeSlide = slides[currentIndex] || slides[0];
-    const whatsappUrl = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent("Hello, I would like to book a free home visit.")}`;
     return (
         <section
             className="easytime-hero"
@@ -48,7 +39,7 @@ function EasyTimeHero({ banners = [] }) {
         >
             <div className="easytime-hero-media" aria-hidden="true">
                 {slides.map((slide, index) => {
-                    const image = slide.image ? getImageUrl(slide.image) : fallbackHeroImage;
+                    const image = getImageUrl(slide.image);
                     return (
                         <div className={`easytime-hero-slide ${index === currentIndex ? "is-active" : ""}`} key={slide.id ?? index}>
                             <img src={image} alt="" loading={index === 0 ? "eager" : "lazy"} />
@@ -58,21 +49,14 @@ function EasyTimeHero({ banners = [] }) {
             </div>
 
             <div className="easytime-hero-copy" key={activeSlide.id ?? currentIndex}>
-                <span className="easytime-eyebrow"><i aria-hidden="true">✦</i> {activeSlide.subtitle || DEFAULT_SLIDE.subtitle}</span>
-                <h1 id="easytime-hero-title">{activeSlide.title || DEFAULT_SLIDE.title}</h1>
-                <p>{activeSlide.description || DEFAULT_SLIDE.description}</p>
-                <div className="easytime-hero-actions">
-                    <Link className="easytime-button easytime-button--primary" to="/#easytime-categories">
-                        {activeSlide.button_text || DEFAULT_SLIDE.button_text} <FaArrowRight aria-hidden="true" />
+                {activeSlide.subtitle && <span className="easytime-eyebrow"><i aria-hidden="true">✦</i> {activeSlide.subtitle}</span>}
+                {activeSlide.title && <h1 id="easytime-hero-title">{activeSlide.title}</h1>}
+                {activeSlide.description && <p>{activeSlide.description}</p>}
+                {activeSlide.button_text && <div className="easytime-hero-actions">
+                    <Link className="easytime-button easytime-button--primary" to="/#new-arrivals">
+                        {activeSlide.button_text} <FaArrowRight aria-hidden="true" />
                     </Link>
-                    <a className="easytime-button easytime-button--quiet" href={whatsappUrl} target="_blank" rel="noopener noreferrer">
-                        <FaWhatsapp aria-hidden="true" /> Book a free visit
-                    </a>
-                </div>
-                <div className="easytime-hero-proof" aria-label="More than 15 years of experience">
-                    <strong>15<span>+</span></strong>
-                    <span>years of experience<br />in window solutions</span>
-                </div>
+                </div>}
             </div>
 
             {slides.length > 1 && (

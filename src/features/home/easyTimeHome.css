@@ -321,6 +321,49 @@
 
 .easytime-category-cta b { font-size: 1rem; }
 
+.easytime-product-badge {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    z-index: 1;
+    padding: 5px 8px;
+    background: var(--easy-time-espresso);
+    color: #fff;
+    font-size: .6rem;
+    font-weight: 700;
+    letter-spacing: .12em;
+}
+
+.easytime-product-category {
+    margin-bottom: 6px;
+    color: var(--easy-time-copper-deep);
+    font-size: .65rem;
+    font-weight: 700;
+    letter-spacing: .1em;
+    text-transform: uppercase;
+}
+
+.easytime-product-name {
+    display: -webkit-box;
+    min-height: 2.5em;
+    overflow: hidden;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+    line-height: 1.25;
+}
+
+.easytime-product-prices {
+    display: flex;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 4px 8px;
+    margin-top: 10px;
+    font-size: .88rem;
+    font-weight: 700;
+}
+
+.easytime-product-prices s { color: var(--easy-time-earth); font-size: .72rem; font-weight: 400; }
+
 .easytime-family {
     display: grid;
     grid-template-columns: minmax(240px, .75fr) minmax(0, 1.25fr);
@@ -409,6 +452,10 @@
     .easytime-category-copy { padding: 10px 9px 11px; }
     .easytime-category-copy > strong { font-size: .96rem; line-height: 1.15; }
     .easytime-category-cta { padding-top: 10px; font-size: .62rem; }
+    .easytime-product-category { font-size: .55rem; }
+    .easytime-product-prices { font-size: .72rem; }
+    .easytime-product-prices s { font-size: .6rem; }
+    .easytime-product-badge { top: 6px; left: 6px; padding: 3px 5px; font-size: .5rem; }
     .easytime-family { width: 100%; padding: 48px 20px; }
     .easytime-family-grid { gap: 8px; }
     .easytime-family-card { min-height: 138px; padding: 12px; }
