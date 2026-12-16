@@ -1,7 +1,7 @@
 .floating-whatsapp-button {
     position: fixed;
     z-index: 1200;
-    bottom: calc(22px + env(safe-area-inset-bottom, 0px));
+    bottom: calc(94px + env(safe-area-inset-bottom, 0px));
     left: calc(18px + env(safe-area-inset-left, 0px));
     display: grid;
     width: 58px;
@@ -58,7 +58,7 @@
 
 @media (max-width: 600px) {
     .floating-whatsapp-button {
-        bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+        bottom: calc(82px + env(safe-area-inset-bottom, 0px));
         left: calc(14px + env(safe-area-inset-left, 0px));
         width: 54px;
         height: 54px;
