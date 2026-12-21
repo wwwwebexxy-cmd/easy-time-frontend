@@ -1,6 +1,7 @@
 {
   "rewrites": [
-    { "source": "/backend/:path*", "destination": "https://15.207.64.38/:path*" },
+    { "source": "/backend/media/:path*", "destination": "https://15.207.64.38/media/:path*" },
+    { "source": "/backend/:path*", "destination": "https://15.207.64.38/:path*/" },
     { "source": "/((?!backend).*)", "destination": "/index.html" }
   ]
 }
